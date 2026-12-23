@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="https://raw.githubusercontent.com/ryekee/RuaKey/4bd1ca86efe02e254b261148f4a8679d41a40123/docs/zhs-dashboard.png" width="820" alt="RuaKey 概览（早期版本）" />
+<img src="RuaKey/Resources/Brand/ruakey-appicon-default.png" width="160" height="160" alt="RuaKey 应用图标" />
 
 # ⌨️ RuaKey
 
