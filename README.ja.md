@@ -1,24 +1,82 @@
-<img src="site/assets/logo-128.png" width="88" alt="RuaKey">
+<div align="center">
 
-# RuaKey
+<img src="https://raw.githubusercontent.com/ryekee/RuaKey/4bd1ca86efe02e254b261148f4a8679d41a40123/docs/ja-dashboard.png" width="820" alt="RuaKey ダッシュボード（旧バージョン）" />
 
-[English](README.md) · [简体中文](README.zh-Hans.md) · [繁體中文](README.zh-Hant.md) · 日本語
+# ⌨️ RuaKey
 
-**Mac でキーボードとマウスの使用状況を記録**
+**プライバシー最優先の macOS キーボード統計 App。**
+*打鍵は見れど、言葉は覗かず*
 
-[**Apple シリコン版をダウンロード**](https://github.com/ryekee/RuaKey/releases/latest) · macOS 15+ · [Intel 対応の最終版 1.5.0](https://github.com/ryekee/RuaKey/releases/tag/v1.5.0)
+[![Download latest](https://img.shields.io/github/v/release/ryekee/RuaKey?label=Download&style=for-the-badge&color=fab387)](https://github.com/ryekee/RuaKey/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/ryekee/RuaKey/total?label=downloads&style=for-the-badge&color=a6e3a1)](https://github.com/ryekee/RuaKey/releases)
 
-RuaKey では、入力速度の推移、よく使うキーやショートカットを確認できます。アプリやキーボードごとの比較、メニューバーのリアルタイム表示、フローティング表示やタイピングのお供も利用できます。
+macOS 15+ · Apple silicon · [Intel 版 v1.5.0](https://github.com/ryekee/RuaKey/releases/tag/v1.5.0) · メニューバーに常駐
 
-## プライバシー
+[English](README.md) | [简体中文](README.zh-Hans.md) | [繁體中文](README.zh-Hant.md) | 日本語
 
-入力統計はこの Mac にだけ保存されます。キーの種類ごとの回数は 5 秒単位、個別のキー、ショートカット、マウスのクリック領域は日単位で集計します。入力した文章、キーの順序、マウスの生の座標は記録しません。通信は GitHub でのアップデートの確認とダウンロードに限られ、自動確認はオフにできます。
+</div>
 
-## インストール
+---
 
-署名・公証済みの DMG を開き、RuaKey を「アプリケーション」にドラッグします。初回起動時に「入力監視」を許可し、RuaKey を一度終了して開き直してください。
+RuaKey はキーボード（とマウス）の操作を、**この Mac だけに残る**すっきりした統計に変えます。どれだけ速く打っているか、どのキーやショートカットに頼っているか、打鍵がどのアプリに費やされているか、そしてそれらが時間とともにどう変わっていくか。
 
-## ビルドとテスト
+RuaKey が集計するのは**メタデータだけ**です。キーの種類は 5 秒ごとに、個々のキーとショートカットは 1 日ごとに集計します。打鍵の順序や入力した文字列は保存しません。
+
+## 🔒 プライバシーがすべて
+
+- **入力データがこの Mac から出ることはありません**。テレメトリーも、分析 SDK も、クラウド同期もなし。
+- **打鍵の内容は決して記録しません**——あるのはカテゴリと日別のキーごとの回数だけで、（時刻、キー）の並びは保存しません。
+- **物理キーボードごとに集計**——Apple の `IOHIDManager` により、システム全体のイベントストリームから拾うのではなく、デバイス単位でデータをまとめます。
+- 通信は GitHub でのアップデートの確認とダウンロードに限られます。自動確認はオフにできます。
+
+> 集計の仕組みは[ソースコード](RuaKey/Monitor)で確認できます。
+
+## ✨ できること
+
+- **📊 ダッシュボード**——今日 / 7 日 / 30 日 / 累計の合計、ライブとピークの KPM、削除率、連続日数、時間帯別と曜日別のパターン、そして一年分のアクティビティカレンダー。
+- **⌨️ キーボードヒートマップ**——よく打つキーを実物のキーボードの上に描画。配列は **MacBook · 75% · TKL · Alice · HHKB** に対応。
+- **🖱️ マウス**——クリックとスクロールの回数に加えて、ディスプレイごとの滑らかなクリックヒートマップ（座標は取得時に量子化され、生の位置がディスクに書かれることはありません）。
+- **📱 アプリ別**——打鍵とクリックがどのアプリに費やされているか。
+- **📈 7 日間比較**——どの数値にも、今日と直近 7 日間の対比が付きます。
+- **🎉 マイルストーン紙吹雪**——7 日間ベストを更新したら全画面でお祝い。
+- **🌐 四つの言語**——English、简体中文、繁體中文、日本語。
+- **🔄 アップデート**。RuaKey から新しいバージョンを確認し、そのままインストールできます。
+
+すべてはダークなターミナル / ダッシュボードの美学の中に——琥珀と緑、Departure Mono、密度の高い計器風パネル。
+
+## 📊 データの見方は二つ
+
+<img src="https://raw.githubusercontent.com/ryekee/RuaKey/4bd1ca86efe02e254b261148f4a8679d41a40123/docs/ja-popover.png" align="right" width="300" alt="Menu bar popover" />
+
+**ウィンドウ**はじっくり見る場所——合計、速度、ヒートマップ、アプリ別の内訳、長期トレンドを、一枚のターミナル風ダッシュボードで。
+
+**メニューバー**はひと目で確認する場所——アイコンをクリックすれば、今日の打鍵とクリック、ピーク KPM、削除率、トップのキー / コンボ / キーボード / アプリ、さらに HUD・KPM モード・一時停止のスイッチまで。ウィンドウを開く必要はありません。
+
+<br clear="all"/>
+
+## 🎚️ ライブ HUD
+
+作業中の画面にそっと浮かぶ小さなストリップ——**ライブ KPM**、**いま押したキー**、**今日の合計**が、打つそばから更新されます：
+
+<div align="center">
+<img src="https://raw.githubusercontent.com/ryekee/RuaKey/4bd1ca86efe02e254b261148f4a8679d41a40123/docs/v2-hud-darkbg.gif" width="600" alt="RuaKey live HUD" />
+</div>
+
+- 打ち始めた瞬間に**自動で現れ**、手が止まると**フェードアウト**。
+- **ポインタをよけます**——近づくとすっと脇へ退き、下の内容を隠しません（設定でオフにできます）。
+- 画面上の六つの位置に固定でき、非表示までのアイドル時間も調整できます。
+- **自分好みに**——モジュールは表示・非表示・ドラッグでの並べ替えに対応。KPM が上がるほど速く打つ**タイピングネコ**もいます。
+
+## 📥 インストール
+
+1. **[最新の `.dmg`](https://github.com/ryekee/RuaKey/releases/latest)** をダウンロードして、**RuaKey** を「アプリケーション」へドラッグ。
+2. RuaKey を通常どおり開きます。**Developer ID 署名と Apple 公証**済みのリリースは Gatekeeper を通過します。旧 ad-hoc ビルドのみ、初回に**右クリック → 開く**が必要な場合があります。
+3. 求められたら**入力モニタリング**を許可し、**一度終了して再起動**——macOS の仕様により、再起動しないと有効になりません。
+
+正式署名版は RuaKey 内蔵アップデーターからインストールされ、App の識別情報が維持されるため、入力モニタリングを再許可する必要はありません。旧 ad-hoc ビルドから更新しても拒否されたままの場合のみ、**システム設定 ▸ プライバシーとセキュリティ ▸ 入力モニタリング**で古い RuaKey 項目を一度削除し、現在の App を追加してください。
+
+<details>
+<summary>ビルドとテスト</summary>
 
 Apple シリコン搭載の Mac に Xcode と XcodeGen をインストールしてください。Debug プレビューは専用の識別子とメモリ内データベースを使い、インストール済みのアプリも引き続き動作します。
 
@@ -29,4 +87,12 @@ Apple シリコン搭載の Mac に Xcode と XcodeGen をインストールし�
 
 RuaKey 独自のコードは [MIT ライセンス](LICENSE) で提供します。ブランド、アートワーク、第三者の素材については [NOTICE](NOTICE.md) をご覧ください。
 
-[ruakey.ryek.ee](https://ruakey.ryek.ee/) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
+[ryekee.com/work/ruakey](https://ryekee.com/work/ruakey/) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
+
+</details>
+
+---
+
+<div align="center">
+<sub>RuaKey が記録するのは回数だけで、内容ではありません。あなたの言葉はあなたのものです。</sub>
+</div>

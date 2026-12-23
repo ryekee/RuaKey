@@ -1,24 +1,82 @@
-<img src="site/assets/logo-128.png" width="88" alt="RuaKey">
+<div align="center">
 
-# RuaKey
+<img src="https://raw.githubusercontent.com/ryekee/RuaKey/4bd1ca86efe02e254b261148f4a8679d41a40123/docs/zht-dashboard.png" width="820" alt="RuaKey 總覽（早期版本）" />
 
-[English](README.md) · [简体中文](README.zh-Hans.md) · 繁體中文 · [日本語](README.ja.md)
+# ⌨️ RuaKey
 
-**macOS 本機鍵盤與滑鼠統計**
+**一款隱私優先的 macOS 鍵盤統計 App。**
+*見你所鍵，不窺你所言*
 
-[**下載 Apple 晶片版**](https://github.com/ryekee/RuaKey/releases/latest) · macOS 15+ · [Intel 最後支援版本 1.5.0](https://github.com/ryekee/RuaKey/releases/tag/v1.5.0)
+[![Download latest](https://img.shields.io/github/v/release/ryekee/RuaKey?label=Download&style=for-the-badge&color=fab387)](https://github.com/ryekee/RuaKey/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/ryekee/RuaKey/total?label=downloads&style=for-the-badge&color=a6e3a1)](https://github.com/ryekee/RuaKey/releases)
 
-RuaKey 可以查看打字速度變化、常用按鍵和快速鍵，依應用程式和實體鍵盤比較使用情況。選單列顯示即時資料，也能開啟浮動視窗和打字夥伴。
+macOS 15+ · Apple silicon · [Intel 版 v1.5.0](https://github.com/ryekee/RuaKey/releases/tag/v1.5.0) · 常駐選單列
 
-## 隱私
+[English](README.md) | [简体中文](README.zh-Hans.md) | 繁體中文 | [日本語](README.ja.md)
 
-輸入統計只儲存在這台 Mac 上。按鍵類別每 5 秒彙總，單鍵、組合鍵及滑鼠點擊網格按日彙總。RuaKey 不儲存輸入文字、按鍵順序或滑鼠原始座標。App 只在檢查和下載更新時連線至 GitHub，可關閉自動檢查。
+</div>
 
-## 安裝
+---
 
-打開已簽署並公證的 DMG，將 RuaKey 拖曳到「應用程式」。首次啟動時依提示允許「輸入監控」，然後結束並重新開啟一次。
+RuaKey 把你的鍵盤（和滑鼠）活動變成清晰、**只存於本機**的統計：你打字有多快、最依賴哪些鍵和快捷鍵、擊鍵都花在哪些 app 上，以及這一切隨時間的走勢。
 
-## 建置與測試
+RuaKey 只統計**中繼資料**。按鍵類別每 5 秒彙總一次，個別按鍵與快捷鍵按天計數。它不儲存按鍵順序，也不記錄你輸入的文字。
+
+## 🔒 隱私就是全部
+
+- **你的輸入永不離開這台 Mac**。沒有遙測、沒有分析 SDK、沒有雲端同步。
+- **絕不記錄擊鍵內容**——只有類別和每日每鍵計數，從不保存（時間，鍵）序列。
+- **按實體鍵盤統計**，基於 Apple 的 `IOHIDManager`——資料按裝置分組，而不是從系統級事件流裡撈取。
+- App 只在檢查與下載更新時連線至 GitHub。你可以關閉自動檢查。
+
+> 你可以直接[查看原始碼](RuaKey/Monitor)，了解 RuaKey 統計了哪些資訊。
+
+## ✨ 你會得到什麼
+
+- **📊 儀表板**——今日 / 7 天 / 30 天 / 累計總量、即時與峰值 KPM、刪除率、連續活躍天數、時段與星期分布，以及全年活動日曆。
+- **⌨️ 鍵盤熱力圖**——把你最常按的鍵畫在一塊真實鍵盤上，多種配列可選：**MacBook · 75% · TKL · Alice · HHKB**。
+- **🖱️ 滑鼠**——點擊與滾動計數，以及平滑的按螢幕點擊熱力圖（座標在擷取時即被量化——原始位置從不落盤）。
+- **📱 按應用**——你的擊鍵和點擊都花在哪些 app 上。
+- **📈 7 日對比**——每項數據都給出今天與最近 7 天的對照。
+- **🎉 里程碑彩帶**——刷新 7 日紀錄時的全螢幕慶祝。
+- **🌐 四種語言**——English、简体中文、繁體中文、日本語。
+- **🔄 App 內更新**，可直接在 RuaKey 裡檢查並安裝新版本。
+
+一切都在深色的終端機 / 儀表板美學裡——琥珀與綠、Departure Mono、高密度的機器讀數面板。
+
+## 📊 資料，兩種看法
+
+<img src="https://raw.githubusercontent.com/ryekee/RuaKey/4bd1ca86efe02e254b261148f4a8679d41a40123/docs/zht-popover.png" align="right" width="300" alt="Menu bar popover" />
+
+**主視窗**用來深挖——總量、速度、熱力圖、按應用拆解與長期趨勢，都在一塊終端機風格的儀表板上。
+
+**選單列**用來一瞥：點一下圖示，就能看到今天的擊鍵與點擊、峰值 KPM、刪除率，以及最常用的鍵 / 組合鍵 / 鍵盤 / app——還有 HUD、KPM 模式與暫停的快捷開關——全程不必打開主視窗。
+
+<br clear="all"/>
+
+## 🎚️ 即時 HUD
+
+一條小小的懸浮條，浮在你手頭的任何工作之上——**即時 KPM**、**剛按下的鍵**、**今日累計**，隨你的敲擊即時更新：
+
+<div align="center">
+<img src="https://raw.githubusercontent.com/ryekee/RuaKey/4bd1ca86efe02e254b261148f4a8679d41a40123/docs/v2-hud-darkbg.gif" width="600" alt="RuaKey live HUD" />
+</div>
+
+- 開始打字的瞬間**自動出現**，閒置時**淡出**。
+- **會躲開游標**——游標一靠近就自動讓開，絕不擋住下面的內容（可在設定裡關閉）。
+- 可固定在螢幕六個位置之一，閒置逾時可調。
+- **按自己的習慣來**——各模組可顯示、隱藏、拖曳排序，還有一隻隨 KPM 升高越敲越快的**打字貓**。
+
+## 📥 安裝
+
+1. **[下載最新的 `.dmg`](https://github.com/ryekee/RuaKey/releases/latest)**，把 **RuaKey** 拖進「應用程式」。
+2. 正常開啟 RuaKey。經過 **Developer ID 簽署和 Apple 公證**的版本可直接通過 Gatekeeper；只有舊 ad-hoc 版本可能仍需執行一次**右鍵 → 開啟**。
+3. 依提示授予**輸入監控**權限，然後**結束並重啟一次**——macOS 要求重啟 App 才能生效。
+
+正式簽署版會透過 RuaKey 內建更新器安裝，並保持相同的 App 身分，不應再次要求輸入監控權限。如果你從舊 ad-hoc 版本升級後權限仍被拒絕，請在**系統設定 ▸ 隱私權與安全性 ▸ 輸入監控**中移除舊 RuaKey 項目一次，再加入目前的 App。
+
+<details>
+<summary>建置與測試</summary>
 
 在 Apple 晶片的 Mac 上安裝 Xcode 和 XcodeGen。Debug 預覽使用獨立識別碼和記憶體資料庫，不會關閉已安裝的正式版。
 
@@ -29,4 +87,12 @@ RuaKey 可以查看打字速度變化、常用按鍵和快速鍵，依應用程�
 
 RuaKey 自有程式碼採用 [MIT 授權](LICENSE)。品牌、美術及第三方素材的權利說明請見 [NOTICE](NOTICE.md)。
 
-[ruakey.ryek.ee](https://ruakey.ryek.ee/) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
+[ryekee.com/work/ruakey](https://ryekee.com/work/ruakey/) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
+
+</details>
+
+---
+
+<div align="center">
+<sub>RuaKey 只記錄次數，不記錄內容。你的文字只屬於你。</sub>
+</div>
