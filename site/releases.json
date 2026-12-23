@@ -1,5 +1,25 @@
 [
   {
+    "version": "1.6.2",
+    "build": 56,
+    "sections": [
+      {
+        "kind": "fixed",
+        "items": [
+          {
+            "en": "What’s New opens again after an update, without bringing the main window forward. Once you close it, it stays closed until the next update.",
+            "zh-Hans": "升级后，更新公告会再次自动弹出，主窗口不会跟着打开。关闭公告后，同一版本不再重复提示。",
+            "zh-Hant": "更新後，版本更新說明會再次自動顯示，主視窗不會跟著開啟。關閉後，同一版本不再重複提示。",
+            "ja": "アップデート後に更新内容が再び自動で表示されるようになりました。メインウインドウは開きません。一度閉じると、同じバージョンでは再表示されません。"
+          }
+        ]
+      }
+    ],
+    "published_at": "2026-12-23T08:49:22Z",
+    "url": "https://github.com/ryekee/RuaKey/releases/tag/v1.6.2",
+    "download": "https://github.com/ryekee/RuaKey/releases/download/v1.6.2/RuaKey-1.6.2.dmg"
+  },
+  {
     "version": "1.6.1",
     "build": 55,
     "sections": [
