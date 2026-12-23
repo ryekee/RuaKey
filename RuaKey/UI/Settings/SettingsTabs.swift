@@ -439,10 +439,8 @@ struct AboutSettingsTab: View {
                     }
                 }
                 settingsLinkRow(String(localized: "What's New"), icon: "sparkles",
-                                value: app.hasUnreadWhatsNew ? String(localized: "New") : nil, hint: "chevron.right", last: true) {
-                    if app.whatsNewController == nil { app.whatsNewController = WhatsNewController() }
-                    app.whatsNewController?.showCurrent()
-                    app.hasUnreadWhatsNew = false
+                                value: app.whatsNewController.hasUnread ? String(localized: "New") : nil, hint: "chevron.right", last: true) {
+                    app.whatsNewController.showCurrent()
                 }
             }
             settingsGroup(String(localized: "Licenses")) {

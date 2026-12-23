@@ -5,10 +5,11 @@ import XCTest
 final class PermissionFlowTests: XCTestCase {
     func testQuietLaunchRequiresAnExplicitSignal() {
         let now = Date()
-        XCTAssertTrue(RuaKeyLaunch.background(loginItem: true, update: nil, now: now))
-        XCTAssertTrue(RuaKeyLaunch.background(loginItem: false, update: now.addingTimeInterval(-12), now: now))
-        XCTAssertFalse(RuaKeyLaunch.background(loginItem: false, update: now.addingTimeInterval(-301), now: now))
-        XCTAssertFalse(RuaKeyLaunch.background(loginItem: false, update: nil, now: now))
+        XCTAssertEqual(RuaKeyLaunch.reason(loginItem: true, update: nil, now: now), .login)
+        XCTAssertEqual(RuaKeyLaunch.reason(loginItem: false, update: now.addingTimeInterval(-12), now: now), .updateRestart)
+        XCTAssertEqual(RuaKeyLaunch.reason(loginItem: true, update: now, now: now), .updateRestart)
+        XCTAssertEqual(RuaKeyLaunch.reason(loginItem: false, update: now.addingTimeInterval(-301), now: now), .foreground)
+        XCTAssertEqual(RuaKeyLaunch.reason(loginItem: false, update: nil, now: now), .foreground)
     }
 
     func testGrantedWithAutomaticStartOffIsPausedNotDenied() {

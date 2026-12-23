@@ -4,12 +4,13 @@ import Carbon.HIToolbox
 import Sparkle
 
 enum RuaKeyLaunch {
+    case foreground, login, updateRestart
+
     static let updateKey = "backgroundUpdateRestartAt"
 
-    static func background(loginItem: Bool, update: Date?, now: Date = .now) -> Bool {
-        if loginItem { return true }
-        guard let update else { return false }
-        return (0..<300).contains(now.timeIntervalSince(update))
+    static func reason(loginItem: Bool, update: Date?, now: Date = .now) -> Self {
+        if let update, (0..<300).contains(now.timeIntervalSince(update)) { return .updateRestart }
+        return loginItem ? .login : .foreground
     }
 
     @MainActor static var isLoginItem: Bool {
@@ -18,8 +19,14 @@ enum RuaKeyLaunch {
             || event?.paramDescriptor(forKeyword: AEKeyword(keyAELaunchedAsLogInItem)) != nil
     }
 
-    @MainActor static let launchInBackground = background(
+    @MainActor static let initial = reason(
         loginItem: isLoginItem, update: UserDefaults.standard.object(forKey: updateKey) as? Date)
+
+    // A login event can arrive later than SwiftUI's initial scene decision.
+    @MainActor static func resolved(silentLaunch: Bool = false) -> Self {
+        if initial != .foreground { return initial }
+        return silentLaunch || isLoginItem ? .login : .foreground
+    }
 }
 
 
@@ -29,7 +36,7 @@ final class RuaKeyAppDelegate: NSObject, NSApplicationDelegate {
     @MainActor static weak var sharedAppState: AppState?
 
     func applicationWillFinishLaunching(_ notification: Notification) {
-        Self.sharedAppState?.silentLaunch = RuaKeyLaunch.launchInBackground || RuaKeyLaunch.isLoginItem
+        Self.sharedAppState?.silentLaunch = RuaKeyLaunch.resolved() != .foreground
     }
 
     func applicationDidFinishLaunching(_ notification: Notification) {
@@ -41,8 +48,8 @@ final class RuaKeyAppDelegate: NSObject, NSApplicationDelegate {
         #endif
         RKFont.registerBundledFonts()
         NSApp.appearance = NSAppearance(named: .darkAqua)   // 强制深色,不跟随系统
-        let background = RuaKeyLaunch.launchInBackground || RuaKeyLaunch.isLoginItem
-            || Self.sharedAppState?.silentLaunch == true
+        let launch = RuaKeyLaunch.resolved(silentLaunch: Self.sharedAppState?.silentLaunch == true)
+        let background = launch != .foreground
         Self.sharedAppState?.silentLaunch = background
         if background {
             // macOS may deliver the login Apple event after SwiftUI creates its scene.
@@ -67,16 +74,13 @@ final class RuaKeyAppDelegate: NSObject, NSApplicationDelegate {
             // Sparkle 静默重启也要等窗口和 Dock 状态确定后再恢复上次选中的样式。
             Self.sharedAppState?.applyAppIcon()
             Self.sharedAppState?.completeHUDStartup()
+            if !AppState.isRunningTests && !AppState.isBriefPreview {
+                Self.sharedAppState?.whatsNewController.handleLaunch(launch)
+            }
             #if DEBUG
             if AppState.timePreviewMode != nil { Self.sharedAppState?.showTimePreview() }
             else if AppState.isBriefPreview { Self.sharedAppState?.showBriefPreview() }
             #endif
-        }
-
-        if !AppState.isRunningTests && !AppState.isBriefPreview, let app = Self.sharedAppState {
-            let controller = WhatsNewController()
-            app.whatsNewController = controller
-            app.hasUnreadWhatsNew = controller.checkForNotes()
         }
     }
 
@@ -120,7 +124,7 @@ struct RuaKeyApp: App {
                 .preferredColorScheme(.dark)
         }
         .windowStyle(.hiddenTitleBar)   // 去掉标题栏文字 + sidebar 切换按钮,红绿灯悬浮在内容上
-        .defaultLaunchBehavior(RuaKeyLaunch.launchInBackground ? .suppressed : .automatic)
+        .defaultLaunchBehavior(RuaKeyLaunch.initial == .foreground ? .automatic : .suppressed)
         .windowResizability(.contentMinSize)
         .defaultSize(width: 1080, height: 720)
         .commands {

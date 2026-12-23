@@ -78,7 +78,6 @@ final class AppState {
     var permission: PermissionState = .unknown
     @ObservationIgnored var silentLaunch = false
     @ObservationIgnored var accessCheck: Task<Void, Never>?
-    var hasUnreadWhatsNew = false
     var isMonitoring: Bool = false {
         didSet {
             // 暂停/停止监听 → 立刻隐藏浮动 HUD(没有实时数据,HUD 不该停留)。
@@ -1013,7 +1012,7 @@ final class AppState {
     // MARK: - Milestone Confetti
 
     var confettiController: ConfettiController?
-    var whatsNewController: WhatsNewController?
+    let whatsNewController = WhatsNewController()
 
     // MARK: - T1.9 — HUD
 

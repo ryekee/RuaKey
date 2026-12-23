@@ -750,6 +750,7 @@ extension AppState {
                 guard let self else { return }
                 if let window = note.object as? NSWindow, self.isMainContentWindow(window) {
                     self.setMainContentVisible(true)
+                    self.whatsNewController.showPendingIfNeeded()
                     if !self.silentLaunch && self.startMonitoringOnLaunch {
                         self.showOnboardingIfNeeded()
                     }
