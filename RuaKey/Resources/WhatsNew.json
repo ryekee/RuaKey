@@ -1,6 +1,23 @@
 {
   "versions": [
     {
+      "version": "1.6.3",
+      "build": 57,
+      "sections": [
+        {
+          "kind": "fixed",
+          "items": [
+            {
+              "en": "Clicking the RuaKey icon in the Dock now reopens the main window, even after an update.",
+              "zh-Hans": "修复了关闭主窗口后，点击 Dock 上的 RuaKey 图标无法重新打开主窗口的问题。",
+              "zh-Hant": "修正了關閉主視窗後，點選 Dock 上的 RuaKey 圖示無法重新開啟主視窗的問題。",
+              "ja": "メインウインドウを閉じた後、Dock の RuaKey アイコンをクリックしても再び開けない問題を修正しました。"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "version": "1.6.2",
       "build": 56,
       "sections": [
