@@ -102,18 +102,16 @@ final class RuaKeyAppDelegate: NSObject, NSApplicationDelegate {
     }
 
     func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows flag: Bool) -> Bool {
-        if !flag {
-            for w in NSApp.windows where w.canBecomeMain {
-                w.makeKeyAndOrderFront(nil)
-                return true
-            }
-        }
-        return true
+        // Other windows (including settings and panels) say nothing about the main scene.
+        guard let openMainWindow = Self.sharedAppState?.openMainWindow else { return true }
+        openMainWindow()
+        return false
     }
 }
 
 @main
 struct RuaKeyApp: App {
+    @Environment(\.openWindow) private var openWindow
     @NSApplicationDelegateAdaptor(RuaKeyAppDelegate.self) var delegate
     @State private var appState = AppState()
 
@@ -127,6 +125,10 @@ struct RuaKeyApp: App {
         .defaultLaunchBehavior(RuaKeyLaunch.initial == .foreground ? .automatic : .suppressed)
         .windowResizability(.contentMinSize)
         .defaultSize(width: 1080, height: 720)
+        // Install the action even when a Sparkle restart suppresses the initial window.
+        .onChange(of: ObjectIdentifier(appState), initial: true) { [openWindow] in
+            appState.openMainWindow = { openWindow(id: "main") }
+        }
         .commands {
             CommandGroup(replacing: .newItem) {}
             #if DEBUG

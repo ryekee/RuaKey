@@ -1,9 +1,25 @@
+import AppKit
 import XCTest
 import SwiftData
 @testable import RuaKey
 
 @MainActor
 final class WindowExperienceTests: XCTestCase {
+    func testDockReopenRequestsMainSceneEvenWhenOtherWindowsAreVisible() {
+        let previous = RuaKeyAppDelegate.sharedAppState
+        defer { RuaKeyAppDelegate.sharedAppState = previous }
+        let app = AppState()
+        let delegate = RuaKeyAppDelegate()
+        var requests = 0
+        app.openMainWindow = { requests += 1 }
+        for visible in [false, true] {
+            XCTAssertFalse(delegate.applicationShouldHandleReopen(NSApp, hasVisibleWindows: visible))
+        }
+        XCTAssertEqual(requests, 2)
+        app.openMainWindow = nil
+        XCTAssertTrue(delegate.applicationShouldHandleReopen(NSApp, hasVisibleWindows: false))
+    }
+
     func testForwardNavigationClampsToLastVisibleDate() throws {
         let app = AppState()
         app.timeReady = false

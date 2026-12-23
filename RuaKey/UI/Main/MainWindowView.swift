@@ -49,7 +49,6 @@ struct MainWindowView: View {
     @Environment(AppState.self) private var app
     @State private var showDatePicker = false
     @Environment(\.openSettings) private var openSettings
-    @Environment(\.openWindow) private var openWindow
 
     private var selection: MainView {
         get { MainView(rawValue: app.mainSelection) ?? .dashboard }
@@ -106,7 +105,6 @@ struct MainWindowView: View {
         .background(RKColor.base)
         .ignoresSafeArea()
         .onAppear {
-            app.openMainWindow = { openWindow(id: "main") }
             app.mainContentDidAppear()
         }
         .onDisappear { app.mainContentDidDisappear() }
