@@ -1,5 +1,47 @@
 [
   {
+    "version": "1.6.1",
+    "build": 55,
+    "sections": [
+      {
+        "kind": "new",
+        "items": [
+          {
+            "en": "RuaKey’s source code is now available on GitHub. You can review how it counts keystrokes and stores your data on your Mac.",
+            "zh-Hans": "RuaKey 的源码已在 GitHub 公开。你可以查看它如何统计按键，以及如何将数据保存在本机。",
+            "zh-Hant": "RuaKey 的原始碼已在 GitHub 公開。你可以查看它如何統計按鍵，以及如何將資料儲存在這台 Mac 上。",
+            "ja": "RuaKey のソースコードを GitHub で公開しました。打鍵数の集計方法や、データを Mac 内に保存する仕組みを確認できます。"
+          }
+        ]
+      },
+      {
+        "kind": "fixed",
+        "items": [
+          {
+            "en": "The default Dock icon now shows the pixel R after an update, even if macOS cached the old paw print.",
+            "zh-Hans": "修复了升级后默认 Dock 图标仍显示旧爪印的问题。现在会正确显示像素 R。",
+            "zh-Hant": "修正了更新後預設 Dock 圖示仍顯示舊爪印的問題。現在會正確顯示像素 R。",
+            "ja": "アップデート後も Dock の標準アイコンに以前の肉球が残る問題を修正しました。ドット絵の「R」が正しく表示されます。"
+          }
+        ]
+      },
+      {
+        "kind": "improved",
+        "items": [
+          {
+            "en": "The Quack sound pack has been removed. If you used it, RuaKey switches to Cream and keeps your volume and keyboard settings.",
+            "zh-Hans": "移除了 Quack 按键音。原来选用 Quack 的用户会自动切换到 Cream，音量和键盘设置保持不变。",
+            "zh-Hant": "已移除 Quack 按鍵音。原本使用 Quack 的使用者會自動切換到 Cream，音量與鍵盤設定維持不變。",
+            "ja": "打鍵音の Quack を削除しました。Quack をお使いの場合は自動で Cream に切り替わり、音量とキーボードの設定は引き継がれます。"
+          }
+        ]
+      }
+    ],
+    "published_at": "2026-12-23T08:19:25Z",
+    "url": "https://github.com/ryekee/RuaKey/releases/tag/v1.6.1",
+    "download": "https://github.com/ryekee/RuaKey/releases/download/v1.6.1/RuaKey-1.6.1.dmg"
+  },
+  {
     "version": "1.6.0",
     "build": 54,
     "sections": [
