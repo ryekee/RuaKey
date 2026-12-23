@@ -1,0 +1,74 @@
+# Xcode
+build/
+DerivedData/
+*.xcodeproj/xcuserdata/
+*.xcworkspace/xcuserdata/
+*.xcuserstate
+
+# xcodegen 生成的项目（项目结构以 project.yml 为源真）
+RuaKey.xcodeproj/
+
+# sourcekit-lsp 编译数据库（xcode-build-server 生成,引用本机 DerivedData 路径）
+# 让编辑器跨文件解析符号,消除 "Cannot find type X" 误报。各自机器自行生成:
+#   xcode-build-server config -project RuaKey.xcodeproj -scheme RuaKey
+buildServer.json
+.bsp/
+.compile
+
+# Swift Package Manager
+.build/
+Packages/
+Package.resolved
+
+# macOS
+.DS_Store
+
+# 用户本地
+.swiftpm/
+xcuserdata/
+scripts/.sparkle-bin/
+.superpowers/
+
+# AI 工具缓存(各自机器本地,不入库)
+.codex/
+.playwright-mcp/
+.claude/
+.worktrees/
+.wrangler/
+
+# 子仓库
+release-repo/
+
+# 本地设计探索、讨论记录和实施计划；交付资源放在 artwork/
+/design/
+/docs/
+/plans/
+
+# Private signing, local deployment and diagnostic files
+/wrangler.toml
+.env
+.env.*
+!.env.example
+.dev.vars*
+*.p8
+*.p12
+*.pem
+*.key
+*.keychain*
+*.mobileprovision
+*.provisionprofile
+*.dmg
+*.xcarchive/
+*.dSYM/
+*.xcresult/
+*.log
+*.store
+*.store-*
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+*.db
+*.db-*
+__pycache__/
+*.pyc

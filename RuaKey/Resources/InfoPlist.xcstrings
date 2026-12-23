@@ -1,0 +1,72 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "CFBundleDisplayName" : {
+      "comment" : "Bundle display name",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "RuaKey"
+          }
+        }
+      }
+    },
+    "CFBundleName" : {
+      "comment" : "Bundle name",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "RuaKey"
+          }
+        }
+      }
+    },
+    "NSHumanReadableCopyright" : {
+      "comment" : "Copyright (human-readable)",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "© 2026 ryekee"
+          }
+        }
+      }
+    },
+    "NSInputMonitoringUsageDescription" : {
+      "comment" : "Privacy - Input Monitoring Usage Description. 完整隐私承诺：与 Info.plist 基准值(project.yml)一致；改措辞需同步 OnboardingView 的隐私段说明(内容不矛盾)。",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "RuaKey counts keystrokes on this Mac: key codes, categories, and devices, all aggregated by day. It never records the order or timing of your keys, so nothing you type can be reconstructed. Your input data stays on this Mac and is never uploaded; the only network access is checking for and downloading app updates."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "RuaKey はこの Mac 上でキー入力の回数を集計します——キーコード・カテゴリ・デバイス別に、すべて日単位で集約。キーの順序やタイミングは記録しないため、入力内容を復元することはできません。入力データはこの Mac から出ることはなく、アップロードもされません。通信はアプリの更新確認とダウンロードのみです。"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "RuaKey 在本机统计按键次数——按键码、按类别、按设备，全部按天聚合。不记录按键的时序或序列，无法重建你输入的任何文本。你的输入数据只保存在这台 Mac 上、永不上传；唯一的联网是检查与下载 app 更新。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "RuaKey 在本機統計按鍵次數——按鍵碼、按類別、按裝置，全部按天彙總。不記錄按鍵的時序或序列，無法重建你輸入的任何文字。你的輸入資料只保存在這台 Mac 上、永不上傳；唯一的連網是檢查與下載 app 更新。"
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

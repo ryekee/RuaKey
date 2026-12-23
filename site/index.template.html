@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RuaKey - your private keystroke tracker</title>
+<meta name="description" content="RuaKey is a macOS app that counts how much you type and shows it back to you: keys per minute, heat-mapped keys, which apps and which keyboards. It all runs on your Mac and never sees the words.">
+<meta name="theme-color" content="#FCF7EF">
+<meta property="og:title" content="RuaKey - your private keystroke tracker">
+<meta property="og:description" content="A macOS dashboard for how much you type, when, and on which keyboard. It runs on your Mac and never sees the words.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ruakey.ryek.ee/">
+<meta property="og:locale" content="en_US">
+<link rel="canonical" href="https://ruakey.ryek.ee/">
+<link rel="alternate" hreflang="en" href="https://ruakey.ryek.ee/">
+<link rel="alternate" hreflang="zh-Hans" href="https://ruakey.ryek.ee/zh-hans/">
+<link rel="alternate" hreflang="zh-Hant" href="https://ruakey.ryek.ee/zh-hant/">
+<link rel="alternate" hreflang="ja" href="https://ruakey.ryek.ee/ja/">
+<link rel="alternate" hreflang="x-default" href="https://ruakey.ryek.ee/">
+<link rel="icon" href="data:image/png;base64,{{LOGO_B64}}">
+<link rel="apple-touch-icon" href="data:image/png;base64,{{LOGO_B64}}">
+<style>
+{{PREVIEW_CSS}}
+{{SITE_CSS}}
+{{TYPE_CSS}}
+{{DEMO_CSS}}
+</style>
+{{ANALYTICS}}
+</head>
+<body id="top">
+<a class="skip-link" href="#main">Skip to content</a>
+{{HEADER}}
+
+<main id="main">
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-copy">
+      <h1>Knows <em>how</em> you type,<br> never what you type.</h1>
+      <p class="hero-desc">A private dashboard for your keyboard habits. Keystrokes, rhythm, and the boards you love. All on your Mac.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="{{DOWNLOAD}}">{{ICON_DOWNLOAD}}Download for macOS</a>
+        {{DOWNLOAD_FACTS}}
+      </div>
+    </div>
+    <!-- APP WINDOW MOCKUP -->
+    <div class="mock-stage product-demo" id="demo">
+      <div class="demo-source-bar">
+        <div class="source-switch" role="group" aria-label="{{D.source}}"><button type="button" data-source="sample" aria-pressed="true">{{ICON_APPS}}{{D.sample}}</button><button type="button" data-source="web" aria-pressed="false">{{ICON_KEYBOARD}}{{D.web}}</button></div>
+      </div>
+      <div class="window">
+        <aside class="wm-sidebar">
+          <div class="traffic"><i></i><i></i><i></i></div>
+          <div class="wm-brand"><img src="data:image/png;base64,{{LOGO_B64}}" alt="">RuaKey<span class="dot live"></span></div>
+          <nav class="wm-nav" aria-label="Product preview" role="tablist">
+            <a class="active" data-page="dashboard" href="#demo-dashboard" role="tab" id="tab-dashboard" aria-controls="demo-dashboard">{{ICON_DASHBOARD}}<span>Dashboard</span></a>
+            <a data-page="records" href="#demo-records" role="tab" id="tab-records" aria-controls="demo-records">{{ICON_TROPHY}}<span>Records</span></a>
+            <a data-page="heatmap" href="#demo-heatmap" role="tab" id="tab-heatmap" aria-controls="demo-heatmap">{{ICON_KEYBOARD}}<span>Heatmap</span></a>
+            <a data-page="fingerprint" href="#demo-fingerprint" role="tab" id="tab-fingerprint" aria-controls="demo-fingerprint">{{ICON_FINGERPRINT}}<span>Fingerprint</span></a>
+            <a data-page="rhythm" href="#demo-rhythm" role="tab" id="tab-rhythm" aria-controls="demo-rhythm">{{ICON_CLOCK}}<span>Rhythm</span></a>
+            <a data-page="mouse" href="#demo-mouse" role="tab" id="tab-mouse" aria-controls="demo-mouse">{{ICON_MOUSE}}<span>Mouse</span></a>
+            <a data-page="apps" href="#demo-apps" role="tab" id="tab-apps" aria-controls="demo-apps">{{ICON_APPS}}<span>Apps</span></a>
+            <a data-page="keyboards" href="#demo-keyboards" role="tab" id="tab-keyboards" aria-controls="demo-keyboards">{{ICON_KEYBOARD}}<span>Keyboards</span></a>
+          </nav>
+          <div class="wm-monitor"><button class="liveTag demo-toggle" id="demoToggle" type="button" role="switch" aria-checked="true" aria-label="Pause or resume demo" data-on="Listening" data-off="Paused"><span class="dot live"></span><span class="demo-status">Listening</span><span class="switch-track" aria-hidden="true"></span></button></div>
+        </aside>
+        <div class="wm-detail">
+          <div class="wm-head">
+            <div style="display:flex;flex-direction:column;gap:2px">
+              <h4 id="pgTitle">Dashboard</h4>
+            </div>
+          </div>
+
+          <div class="wm-pages">
+
+            <!-- DASHBOARD -->
+            <div class="wpage" data-page="dashboard" id="demo-dashboard" role="tabpanel" aria-labelledby="tab-dashboard" tabindex="0" data-sub="today · lifetime">
+              <div class="wm-controls"><div class="wm-sec">Overview</div><div class="rchips" role="group" aria-label="Demo date range"><button type="button" class="rchip on" data-range="today" aria-pressed="true">Today</button><button type="button" class="rchip" data-range="week" aria-pressed="false">7 days</button></div></div>
+              <div class="metric-row overview-metrics">
+                <div class="metric"><div class="k">{{ICON_KEYBOARD}}<span id="demoPeriod" data-today="Today" data-week="7 days">Today</span></div><div class="v" id="demoTotal">12,480</div><div class="mini-spark" id="totalSpark" aria-hidden="true"></div><div class="sub" data-sample-only>7-day avg 11,204</div></div>
+                <div class="metric"><div class="k">{{ICON_CALENDAR}}<span data-web-label="unique">{{D.sevenDay}}</span></div><div class="v" data-stat="seven">78,428</div><div class="mini-spark" id="weekSpark" aria-hidden="true"></div></div>
+                <div class="metric"><div class="k">{{ICON_CALENDAR}}<span data-web-label="duration">{{D.thirtyDay}}</span></div><div class="v" data-stat="thirty">328,104</div><div class="mini-spark" id="monthSpark" aria-hidden="true"></div></div>
+              </div>
+              <div class="wm-sec">Activity</div>
+              <div class="metric-row activity-metrics">
+                <div class="metric"><div class="k" title="{{D.rollingMinute}}">{{ICON_ACTIVITY}}Live KPM</div><div class="v" id="kpm">62</div></div>
+                <div class="metric"><div class="k">{{ICON_TROPHY}}Peak KPM</div><div class="v gold" id="peakKpm">148</div></div>
+                <div class="metric"><div class="k" title="{{D.deleteHint}}">{{ICON_DELETE}}Delete Rate</div><div class="v" id="deleteRate">7.2%</div></div>
+              </div>
+              <div class="panel-sm activity-chart"><div class="ph"><span>{{D.hourly}}</span><b id="chartScope">{{D.today}}</b></div><div class="activity-bars" id="dashboardHours" aria-hidden="true"></div><div class="houraxis"><span>00</span><span>06</span><span>12</span><span>18</span><span>23</span></div></div>
+              <div class="panel-sm"><div class="ph"><span>{{D.categories}}</span><b id="categoryTotal">12,480</b></div><div class="category-strip" id="categoryStrip" aria-hidden="true"></div><div class="category-legend" id="categoryLegend"></div></div>
+            </div>
+
+            <!-- RECORDS -->
+            <div class="wpage" data-page="records" id="demo-records" role="tabpanel" aria-labelledby="tab-records" tabindex="0" data-sub="lifetime · records" hidden><div class="sample-content">
+              <div class="wm-sec">Personal bests</div>
+              <div class="rec-grid">
+                <div class="rec"><div class="k">{{ICON_TROPHY}}Peak day</div><div class="v">14,203</div><div class="c">Jun 12</div></div>
+                <div class="rec"><div class="k">{{ICON_STAR}}Active streak</div><div class="v">14<span style="font-size:12px"> days</span></div><div class="c">current</div></div>
+                <div class="rec"><div class="k">{{ICON_TROPHY}}Peak KPM</div><div class="v">148</div><div class="c">Jun 12</div></div>
+                <div class="rec"><div class="k">{{ICON_STAR}}Best delete rate</div><div class="v">4.1<span style="font-size:12px">%</span></div><div class="c">May 30</div></div>
+                <div class="rec"><div class="k">{{ICON_KEYBOARD}}Top keyboard</div><div class="v" style="font-size:16px;margin-top:9px">HHKB Pro</div><div class="c">1.24M keys</div></div>
+                <div class="rec"><div class="k">{{ICON_DASHBOARD}}Lifetime</div><div class="v">2.41<span style="font-size:12px">M</span></div><div class="c">keys, all time</div></div>
+              </div>
+              </div><div class="web-content" hidden></div>
+            </div>
+
+            <!-- HEATMAP -->
+            <div class="wpage" data-page="heatmap" id="demo-heatmap" role="tabpanel" aria-labelledby="tab-heatmap" tabindex="0" data-sub="today · per-key" hidden>
+              <div class="heatmap-toolbar"><span class="demo-layout-label" id="layoutLabel">Mac · QWERTY</span></div>
+              <div class="macbd" id="heroBoard"></div>
+              <div class="legend"><span>less</span><div class="ramp"></div><span>more</span></div>
+            </div>
+
+            <!-- MOUSE -->
+            <div class="wpage" data-page="mouse" id="demo-mouse" role="tabpanel" aria-labelledby="tab-mouse" tabindex="0" data-sub="today · clicks · scroll" hidden><div class="sample-content">
+              <div class="wm-sec">Clicks &amp; scroll</div>
+              <div class="mouse-split">
+                <div class="clickmap">
+                  <div class="blob" style="left:18%;top:60%;width:70px;height:70px;background:radial-gradient(circle,rgba(116,199,236,.9),transparent 70%)"></div>
+                  <div class="blob" style="left:44%;top:30%;width:110px;height:110px;background:radial-gradient(circle,rgba(116,199,236,.7),transparent 70%)"></div>
+                  <div class="blob" style="left:70%;top:66%;width:60px;height:60px;background:radial-gradient(circle,rgba(137,220,235,.75),transparent 70%)"></div>
+                  <div class="blob" style="left:82%;top:22%;width:44px;height:44px;background:radial-gradient(circle,rgba(116,199,236,.6),transparent 70%)"></div>
+                </div>
+                <div class="mstats">
+                  <div class="mstat"><div class="k">Clicks today</div><div class="v">3,204</div></div>
+                  <div class="mstat"><div class="k">Scroll</div><div class="v">1.2<span style="font-size:13px"> km</span></div></div>
+                  <div class="mstat"><div class="k">Left / Right</div><div class="v">86 / 14<span style="font-size:12px">%</span></div></div>
+                </div>
+              </div>
+              </div><div class="web-content" hidden></div>
+            </div>
+
+            <!-- APPS -->
+            <div class="wpage" data-page="apps" id="demo-apps" role="tabpanel" aria-labelledby="tab-apps" tabindex="0" data-sub="today · per-app" hidden><div class="sample-content">
+              <div class="wm-sec">Activity by app</div>
+              <div class="panel-sm">
+                <div class="ph"><span>STACKED · TODAY</span><b>5 apps</b></div>
+                <svg viewBox="0 0 320 96" preserveAspectRatio="none" style="width:100%;height:96px">
+                  <path class="chart-area" d="M0,96 L0,64 C60,58 110,40 160,44 C220,49 280,30 320,34 L320,96 Z" fill="#FAB387" opacity=".85"/>
+                  <path class="chart-area" d="M0,96 L0,78 C60,74 110,62 160,66 C220,70 280,58 320,60 L320,96 Z" fill="#74C7EC" opacity=".85"/>
+                  <path class="chart-area" d="M0,96 L0,88 C60,86 110,80 160,82 C220,84 280,78 320,80 L320,96 Z" fill="#CBA6F7" opacity=".85"/>
+                </svg>
+              </div>
+              <div class="apps-list">
+                <div class="app-row"><span class="nm">Xcode</span><div class="track"><i style="width:90%;background:var(--cat1)"></i></div><span class="pc">38%</span></div>
+                <div class="app-row"><span class="nm">Chrome</span><div class="track"><i style="width:62%;background:var(--cat2)"></i></div><span class="pc">24%</span></div>
+                <div class="app-row"><span class="nm">Slack</span><div class="track"><i style="width:40%;background:var(--cat3)"></i></div><span class="pc">15%</span></div>
+              </div>
+              </div><div class="web-content" hidden></div>
+            </div>
+
+            <!-- KEYBOARDS -->
+            <div class="wpage" data-page="keyboards" id="demo-keyboards" role="tabpanel" aria-labelledby="tab-keyboards" tabindex="0" data-sub="today · keyboards" hidden><div class="sample-content">
+              <div class="wm-sec">Your keyboards</div>
+              <div class="dev-list">
+                <div class="dev live">
+                  <div class="di">{{ICON_MAC}}</div>
+                  <div class="dinfo"><div class="dname">MacBook Pro <span class="badge on">LIVE</span></div><div class="dtype">Built-in · Apple Internal</div></div>
+                  <div class="dstat"><b>8,940</b>peak 132</div>
+                </div>
+                <div class="dev idle">
+                  <div class="di">{{ICON_KEYBOARD}}</div>
+                  <div class="dinfo"><div class="dname">HHKB Pro <span class="badge off">IDLE</span></div><div class="dtype">USB · PFU Limited</div></div>
+                  <div class="dstat"><b>3,120</b>peak 148</div>
+                </div>
+                <div class="dev idle">
+                  <div class="di">{{ICON_KEYBOARD}}</div>
+                  <div class="dinfo"><div class="dname">Keychron K3 <span class="badge off">IDLE</span></div><div class="dtype">Bluetooth</div></div>
+                  <div class="dstat"><b>420</b>peak 96</div>
+                </div>
+              </div>
+              </div><div class="web-content" hidden></div>
+            </div>
+
+            <!-- FINGERPRINT -->
+            <div class="wpage" data-page="fingerprint" id="demo-fingerprint" role="tabpanel" aria-labelledby="tab-fingerprint" tabindex="0" data-sub="today · typing identity" hidden><div class="sample-content">
+              <div class="wm-sec">Typing identity</div>
+              <div class="fp-split">
+                <svg viewBox="0 0 200 180" style="width:100%;max-height:190px">
+                  <g fill="none" stroke="#313244" stroke-width="1">
+                    <polygon points="100,20 169,60 169,140 100,180 31,140 31,60"/>
+                    <polygon points="100,54 138,76 138,120 100,142 62,120 62,76" opacity=".7"/>
+                    <polygon points="100,88 121,100 121,124 100,136 79,124 79,100" opacity=".5"/>
+                  </g>
+                  <polygon class="chart-radar" points="100,28 160,66 150,132 100,168 46,128 40,70" fill="rgba(250,179,135,.22)" stroke="#FAB387" stroke-width="2"/>
+                  <g fill="#7F849C" font-family="SF Mono,monospace" font-size="8">
+                    <text x="100" y="14" text-anchor="middle">SPEED</text>
+                    <text x="176" y="60" text-anchor="middle">ACCURACY</text>
+                    <text x="176" y="150" text-anchor="middle">RHYTHM</text>
+                    <text x="100" y="179" text-anchor="middle">REACH</text>
+                    <text x="24" y="150" text-anchor="middle">MODS</text>
+                    <text x="24" y="60" text-anchor="middle">BALANCE</text>
+                  </g>
+                </svg>
+                <div class="fp-read">
+                  <div class="row">Avg speed <b>62 kpm</b></div>
+                  <div class="row">Delete rate <b>7.2%</b></div>
+                  <div class="row">Left / right <b>0.94</b></div>
+                  <div class="row">Modifier load <b>18%</b></div>
+                  <div class="row">Top combo <b>⌘C</b></div>
+                </div>
+              </div>
+              </div><div class="web-content" hidden></div>
+            </div>
+
+            <!-- RHYTHM -->
+            <div class="wpage" data-page="rhythm" id="demo-rhythm" role="tabpanel" aria-labelledby="tab-rhythm" tabindex="0" data-sub="today · when you type" hidden><div class="sample-content">
+              <div class="wm-sec">When you type</div>
+              <div class="hourchart">
+                <div class="hourbars" id="heroHours"></div>
+                <div class="houraxis"><span>00</span><span>06</span><span>12</span><span>18</span><span>23</span></div>
+              </div>
+              </div><div class="web-content" hidden></div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+    <section class="typing-practice" id="typingPractice" aria-labelledby="practiceTitle" hidden>
+      <div class="practice-head"><div><h2 id="practiceTitle">{{D.practiceTitle}}</h2></div><button type="button" class="practice-restart" id="restartPractice">{{ICON_RESET}}{{D.restart}}</button></div>
+      <div class="practice-metrics" aria-label="{{D.practiceStats}}"><span><b id="practiceWpm">0</b> WPM</span><span><b id="practiceAccuracy">—</b> {{D.accuracy}}</span><span><b id="practiceTime">0:00</b> {{D.elapsed}}</span><span><b id="practiceCount">0</b> {{D.keystrokes}}</span></div>
+      <div class="practice-stage">
+      <div class="practice-paper" id="practicePaper">
+        <p class="practice-reference" id="practiceReference" lang="en">Look again at that dot. That's here. That's home. That's us. On it everyone you love, everyone you know, everyone you ever heard of, every human being who ever was, lived out their lives. The aggregate of our joy and suffering, thousands of confident religions, ideologies, and economic doctrines, every hunter and forager, every hero and coward, every creator and destroyer of civilization, every king and peasant, every young couple in love, every mother and father, hopeful child, inventor and explorer, every teacher of morals, every corrupt politician, every "superstar," every "supreme leader," every saint and sinner in the history of our species lived there - on a mote of dust suspended in a sunbeam.</p>
+        <div class="practice-viewport" id="practiceViewport"><div class="practice-prompt" id="practicePrompt" aria-hidden="true" lang="en"></div></div>
+        <label class="sr-only" for="practiceInput">{{D.inputLabel}}</label><textarea id="practiceInput" aria-describedby="practiceReference practiceHelp" rows="3" lang="en" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off" data-gramm="false" placeholder="{{D.inputPlaceholder}}"></textarea>
+      </div>
+      <figure class="practice-photo" id="practicePhoto">
+        <img src="/media/pale-blue-dot.png" width="2048" height="2026" alt="{{D.photoAlt}}" loading="lazy" decoding="async">
+        <span class="photo-veil" aria-hidden="true"></span><span class="earth-marker" aria-hidden="true"></span>
+        <figcaption><span>PALE BLUE DOT · NASA/JPL-Caltech</span><span id="photoProgress" aria-label="{{D.progress}}">0%</span></figcaption>
+      </figure>
+      </div>
+      <div class="practice-bottom"><a href="https://www.planetary.org/worlds/pale-blue-dot" target="_blank" rel="noopener">Carl Sagan · Pale Blue Dot (1994) ↗</a><span id="practiceStatus" role="status"></span></div>
+      <p class="practice-help" id="practiceHelp">{{D.help}}</p>
+    </section>
+  </div>
+</section>
+<section id="features">
+  <div class="wrap">
+    <h2 class="feature-heading">Your keyboard.<br>A little more understood.</h2>
+    <div class="showcases">
+      <article class="showcase">
+        <div class="showcase-media product-demo"><div class="heat-split">
+          <div class="macbd-wrap">
+            <h4><span>Per-key · Mac layout</span><b>QWERTY</b></h4>
+            <div class="macbd" id="fullboard"></div>
+            <div class="legend"><span>less</span><div class="ramp"></div><span>more</span></div>
+          </div>
+          <div class="heat-side">
+            <h4><span>Typing by hour</span><b>peak 14:00</b></h4>
+            <div class="hourchart">
+              <div class="hourbars" id="hourbars"></div>
+              <div class="houraxis"><span>00</span><span>06</span><span>12</span><span>18</span><span>23</span></div>
+            </div>
+          </div>
+        </div></div>
+        <h3>Every key has a story.</h3>
+        <p>See your most-used keys and busiest hours. Find the patterns in your everyday typing, across five keyboard layouts.</p>
+      </article>
+      <article class="showcase">
+        <div class="showcase-media product-demo"><div class="hud-stage">
+          <div class="hud">
+            <!-- Live KPM: vertical tachometer + peak + reels -->
+            <div class="mod">
+              <div class="tacho">
+                <div class="peakcol"><span class="dia">◆</span><span>456</span></div>
+                <div class="gauge"><i class="fill" style="height:44%"></i><i class="pk" style="bottom:82%"></i></div>
+              </div>
+              <div class="reel"><span class="d">0</span><span class="d">5</span><span class="d">7</span></div>
+            </div>
+            <div class="hdiv"></div>
+            <!-- Funny: running pet -->
+            <div class="mod"><img class="pet" src="data:image/gif;base64,{{PET_B64}}" alt="pixel cat that runs faster the faster you type"></div>
+            <div class="hdiv"></div>
+            <!-- Active key -->
+            <div class="mod"><div class="hudcap">␣</div></div>
+            <div class="hdiv"></div>
+            <!-- Odometer: total keystrokes -->
+            <div class="mod"><div class="reel"><span class="d">0</span><span class="d">2</span><span class="d">4</span><span class="d">4</span><span class="d">3</span></div></div>
+          </div>
+        </div></div>
+        <h3>A glance, not a distraction.</h3>
+        <p>Your speed, your running total, and a cat that keeps pace. A small floating HUD, with just the parts you want to see.</p>
+      </article>
+    </div>
+    <div class="feature-highlights">
+      <article>{{ICON_KEYBOARD}}<h3>Every keyboard.<br>Its own stats.</h3></article>
+      <article>{{ICON_CLOCK}}<h3>Apps, rhythm<br>&amp; mouse.</h3></article>
+      <article>{{ICON_MAC}}<h3>A native app.<br>In your menu bar.</h3></article>
+      <article>{{ICON_SHIELD}}<h3>All on your Mac.<br>No tracking.</h3></article>
+      <article>{{ICON_LOCK}}<h3>Counts only.<br>No words recorded.</h3></article>
+      <article>{{ICON_DOWNLOAD}}<h3>Only app updates<br>go online.</h3></article>
+    </div>
+  </div>
+</section>
+
+
+<!-- DOWNLOAD -->
+<section class="dl" id="download">
+  <div class="wrap">
+    <img class="download-icon" src="data:image/png;base64,{{LOGO_B64}}" alt="">
+    <h2>Get RuaKey. It's free.</h2>
+    <p class="sub">Find out how much you type, when, and on which keyboard. It all stays on your Mac.</p>
+    <a class="btn btn-primary" href="{{DOWNLOAD}}" target="_blank" rel="noopener">
+      {{ICON_DOWNLOAD}}
+      Download the DMG
+    </a>
+    {{DOWNLOAD_FACTS}}
+  </div>
+</section>
+
+</main>
+{{FOOTER}}
+
+<script>
+{{STATS_JS}}
+{{MOTION_JS}}
+{{SITE_JS}}
+{{MENU_JS}}
+</script>
+</body>
+</html>

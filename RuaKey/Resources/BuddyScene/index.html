@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'unsafe-inline'; img-src 'self' file: blob: data:; connect-src 'self' file: blob: data:">
+<link rel="icon" href="data:,">
+<title>RuaKey Typing Buddy</title>
+<style>
+html, body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+}
+canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+</style>
+</head>
+<body>
+<script src="three-runtime.js"></script>
+<script src="shiba-shader.js"></script>
+<script src="desk-props.js"></script>
+<script src="ik.js"></script>
+<script src="motion.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

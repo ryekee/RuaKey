@@ -1,0 +1,551 @@
+{
+  "versions": [
+    {
+      "version": "1.6.0",
+      "build": 54,
+      "sections": [
+        {
+          "kind": "improved",
+          "items": [
+            {
+              "en": "Look for the pixel R on RuaKey’s keycap. The dashboard and charts have a new look, too.",
+              "zh-Hans": "RuaKey 键帽上的爪印换成了像素 R。概览和各页的图表也重新设计了。",
+              "zh-Hant": "RuaKey 鍵帽上的爪印換成了像素 R。總覽和各頁的圖表也重新設計了。",
+              "ja": "RuaKeyのキーキャップが、肉球からドット絵の「R」に変わりました。ダッシュボードや各ページのグラフも新しくなりました。"
+            },
+            {
+              "en": "Active KPM shows your average typing speed without counting long breaks.",
+              "zh-Hans": "打字速度图里的 Active KPM 会扣除长时间停顿，再算出你平均每分钟敲了多少次键。",
+              "zh-Hant": "打字速度圖裡的 Active KPM 會扣除長時間停頓，再算出你平均每分鐘按了幾次鍵。",
+              "ja": "入力速度のグラフでは、長い休憩を除いた1分あたりの平均打鍵数を「Active KPM」で確認できます。"
+            },
+            {
+              "en": "If the same keyboard appears more than once, select the entries in Settings and merge them. You can split them up again without losing your history.",
+              "zh-Hans": "同一把键盘出现多次时，可以在设置里选中这些设备，合并统计。以后也能拆开，原始记录会保留。",
+              "zh-Hant": "同一把鍵盤出現好幾次時，可以在設定裡選取這些裝置，合併統計。日後也能拆開，原始紀錄都會保留。",
+              "ja": "同じキーボードが複数表示されるときは、設定で選んでまとめて集計できます。あとで分けても元の履歴は残ります。"
+            },
+            {
+              "en": "Each export saves all three CSV files in a new folder, so previous exports stay intact.",
+              "zh-Hans": "每次导出键盘统计，三个 CSV 文件都会放进新文件夹，之前导出的文件不会被覆盖。",
+              "zh-Hant": "每次匯出鍵盤統計，三個 CSV 檔案都會放進新資料夾，先前匯出的檔案不會被覆寫。",
+              "ja": "キーボードの統計を書き出すたびに、新しいフォルダに3つのCSVファイルが保存されます。以前のファイルは上書きされません。"
+            }
+          ]
+        },
+        {
+          "kind": "fixed",
+          "items": [
+            {
+              "en": "The Apps total now counts every active app, even when the ranking only shows the top 25.",
+              "zh-Hans": "应用榜单默认只列前 25 名，应用总数现在会算上榜单之外的活跃应用。",
+              "zh-Hant": "應用程式排行榜預設只列前 25 名，總數現在也會計入榜外的使用中 App。",
+              "ja": "アプリのランキングを上位25件だけ表示していても、合計には期間中に使ったすべてのアプリが含まれます。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "version": "1.5.1",
+      "build": 53,
+      "sections": [
+        {
+          "kind": "improved",
+          "items": [
+            {
+              "en": "RuaKey now requires a Mac with Apple silicon. Version 1.5.0 is the last release for Intel Macs.",
+              "zh-Hans": "RuaKey 从这版起需要搭载 Apple 芯片的 Mac。1.5.0 是最后一个支持 Intel Mac 的版本。",
+              "zh-Hant": "RuaKey 從這版起需要搭載 Apple 晶片的 Mac。1.5.0 是最後一個支援 Intel Mac 的版本。",
+              "ja": "このバージョンから、RuaKeyにはAppleシリコン搭載のMacが必要です。Intel Macに対応する最後のバージョンは1.5.0です。"
+            },
+            {
+              "en": "Typing Buddy now uses Metal to draw the Shiba and pauses rendering when it’s hidden.",
+              "zh-Hans": "打字搭子现在用 Metal 绘制白柴，隐藏时会暂停渲染。",
+              "zh-Hant": "打字搭子現在用 Metal 繪製白柴，隱藏時會暫停繪製。",
+              "ja": "タイピングの相棒はMetalで白柴を描画し、非表示の間は描画を停止します。"
+            },
+            {
+              "en": "RuaKey does less work when loading your statistics and updating the charts.",
+              "zh-Hans": "RuaKey 减少了加载统计和更新图表时的计算量。",
+              "zh-Hant": "RuaKey 減少了載入統計和更新圖表時的運算量。",
+              "ja": "統計の読み込みやグラフの更新にかかる処理を減らしました。"
+            }
+          ]
+        },
+        {
+          "kind": "fixed",
+          "items": [
+            {
+              "en": "Moving or scrolling your mouse can wake a hidden Typing Buddy, and the full-screen setting keeps it out of the way.",
+              "zh-Hans": "移动鼠标或滚动可以唤醒自动隐藏的打字搭子。开启全屏隐藏后，它会在全屏时保持隐藏。",
+              "zh-Hant": "移動滑鼠或捲動可以喚醒自動隱藏的打字搭子。開啟全螢幕隱藏後，牠會在全螢幕時保持隱藏。",
+              "ja": "ポインタを動かすかスクロールすると、自動で隠れた相棒が戻ります。フルスクリーン時に隠す設定がオンなら、そのまま表示されません。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "version": "1.5.0",
+      "build": 52,
+      "sections": [
+        {
+          "kind": "improved",
+          "items": [
+            {
+              "en": "Typing Buddy’s Painterly and Cartoon styles are now one watercolor 3D Shiba. Its red collar has a little gold bell that swings as it types.",
+              "zh-Hans": "打字搭子原来的「手绘」和「卡通」两种画风，现在统一成了水彩风的 3D 白柴。它戴上了红项圈，敲起键来，小金铃也跟着晃。",
+              "zh-Hant": "打字搭子原本的「手繪」和「卡通」兩種畫風，現在統一成了水彩風的 3D 白柴。牠戴上了紅項圈，一敲鍵盤，小金鈴也跟著晃。",
+              "ja": "タイピングの相棒は、「手描き」と「イラスト」の2つのスタイルから、水彩画風の3D白柴に生まれ変わりました。キーを打つたびに、赤い首輪の小さな金の鈴が揺れます。"
+            },
+            {
+              "en": "Watch the paws. For a faraway key, the Shiba leans forward and presses the keycap down. Move your pointer and it turns its head to follow, sliding its right paw across the trackpad.",
+              "zh-Hans": "看它怎么够键。 遇到远处的键，它会压低身子往前探，爪子一落，键帽就跟着沉下去。你移动光标，它会转头看，右爪也在触控板上跟着滑。",
+              "zh-Hant": "看看牠怎麼按鍵。 遇到離得遠的鍵，牠會壓低身子往前探，爪子一落下，鍵帽也跟著下沉。你移動游標時，牠會轉頭追著看，右爪也在觸控板上跟著滑。",
+              "ja": "前足にご注目。 遠くのキーには、姿勢を低くして前足を伸ばします。押したキーが沈むところまで見えます。ポインタを動かすと、顔を向けて目で追いながら、右前足をトラックパッドの上で滑らせます。"
+            },
+            {
+              "en": "Even a Shiba gets tired. Keep typing fast and its ears droop. Then it sticks out its tongue to pant. Keep up the pace and a little anger mark can pop up over its head. Pause and it catches its breath.",
+              "zh-Hans": "敲久了，它也有意见。 连续快打时，白柴会耷拉耳朵，接着吐舌头喘气。要是还敲得飞快，它头上偶尔会冒出一个生气符号。你一停手，它也能缓口气。",
+              "zh-Hant": "敲久了，牠也有意見。 一連串快打下來，白柴會垂下耳朵，接著吐舌頭喘氣。要是還敲得飛快，牠頭上偶爾會冒出一個生氣符號。你停下來，牠也能喘口氣。",
+              "ja": "白柴も疲れます。 速く打ち続けると、耳が垂れ、舌を出して息を切らします。そのままの勢いで打っていると、頭の上に怒りマークが出ることも。手を止めると、白柴もひと息つきます。"
+            },
+            {
+              "en": "Between keystrokes. Leave it to itself for a while and you might catch an ear twitch, a yawn, or three quick licks of the nose.",
+              "zh-Hans": "闲下来有自己的事。 歇一会儿，你可能会看见它抖抖耳朵、打个哈欠，或者一连舔三下鼻子。",
+              "zh-Hant": "空閒時也有事做。 休息一會兒，你可能會看見牠抖抖耳朵、打個哈欠，或是一連舔三下鼻子。",
+              "ja": "待っている間は。 しばらくそっとしておくと、耳をぴくっと動かしたり、あくびをしたり。鼻を立て続けに3回ぺろっとなめることもあります。"
+            },
+            {
+              "en": "To see it at work, choose Settings → Buddy → Play motion.",
+              "zh-Hans": "想先看它敲几下，可以到「设置 → 搭子」点「播放动作」。",
+              "zh-Hant": "想先看牠敲幾下，可以到「設定 → 搭子」點「播放動作」。",
+              "ja": "「設定 → 相棒」の「動きを見る」で、キーを打つ様子をプレビューできます。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "version": "1.4.0",
+      "build": 51,
+      "sections": [
+        {
+          "kind": "new",
+          "items": [
+            {
+              "en": "Typing Buddy. A hand-drawn white Shiba taps along as you type, reaches for its trackpad when you click, and looks toward your pointer. Turn it on under Settings → Buddy → Show on desktop. Preview the Painterly and Cartoon styles there. Its keyboard follows the layout you select in Heatmap.",
+              "zh-Hans": "打字搭子。 你敲键盘，手绘白柴也跟着敲。你点鼠标，它伸爪够触控板，光标移动时还会转头看。到「设置 → 搭子 → 显示在桌面」开启，也可以先预览手绘和卡通两种画风。它的键盘会跟随「热力图」里选中的布局。",
+              "zh-Hant": "打字搭子。 你敲鍵盤，手繪白柴也跟著敲。你點滑鼠，牠伸爪去碰觸控板，游標移動時還會轉頭看。到「設定 → 搭子 → 顯示在桌面」開啟，也可以先預覽手繪和卡通兩種畫風。牠的鍵盤會跟隨「熱力圖」裡選取的配置。",
+              "ja": "タイピングの相棒。 キーを打つと、手描きの白い柴犬も一緒にタイピングします。クリックするとトラックパッドに前足を伸ばし、ポインタが動くとそちらを向きます。「設定 → 相棒 → デスクトップに表示」でオンにできます。同じ画面で手描きとイラストの2つの画風をプレビューできます。キーボードは「ヒートマップ」で選んだ配列に切り替わります。"
+            }
+          ]
+        },
+        {
+          "kind": "fixed",
+          "items": [
+            {
+              "en": "Full-screen HUD. Fixed an issue that could leave the HUD visible over another app in full screen, even with hiding enabled.",
+              "zh-Hans": "全屏 HUD。 修复了开启全屏隐藏后，HUD 有时仍盖在其他全屏 App 上的问题。",
+              "zh-Hant": "全螢幕 HUD。 修正了開啟全螢幕隱藏後，HUD 有時仍顯示在其他全螢幕 App 上方的問題。",
+              "ja": "フルスクリーン時の HUD。 非表示の設定をオンにしていても、別のフルスクリーン App の上に HUD が残ることがある問題を修正しました。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "version": "1.3.0",
+      "build": 50,
+      "sections": [
+        {
+          "kind": "new",
+          "items": [
+            {
+              "en": "Two new Dock icons: Choose Counter 3D or Typewriter 3D in Settings → General → App icons. Your choice appears in the Dock and the ⌘-Tab app switcher.",
+              "zh-Hans": "两款新 Dock 图标：在「设置 → 通用 → App 图标」中选择 Counter 3D 计数器或 Typewriter 3D 打字机，让 Dock 和 ⌘-Tab 应用切换器换个样子。",
+              "zh-Hant": "兩款新 Dock 圖示：在「設定 → 一般 → App 圖示」中選擇 Counter 3D 計數器或 Typewriter 3D 打字機，讓 Dock 和 ⌘-Tab App 切換器換個樣子。",
+              "ja": "Dock アイコンを２種類追加：「設定 → 一般 → App アイコン」で Counter 3D または Typewriter 3D を選べます。Dock と ⌘-Tab の App スイッチャーに反映されます。"
+            }
+          ]
+        },
+        {
+          "kind": "fixed",
+          "items": [
+            {
+              "en": "Menu bar key display: The menu bar’s Key display now keeps updating when the HUD is turned off.",
+              "zh-Hans": "菜单栏按键显示：关闭 HUD 后，菜单栏的「按键」仍会继续更新。",
+              "zh-Hant": "選單列按鍵顯示：關閉 HUD 後，選單列的「按鍵」仍會繼續更新。",
+              "ja": "メニューバーのキー表示：HUD をオフにしても、メニューバーの「キー」が更新されるようになりました。"
+            },
+            {
+              "en": "Mouse tracking after a quick restart: Fixed a race condition that could cause duplicate mouse monitoring or incorrect status when listening is stopped and started in quick succession.",
+              "zh-Hans": "鼠标监听：修复快速停止、恢复监听时可能出现的重复监听和状态错误。",
+              "zh-Hant": "滑鼠監聽：修復快速停止、恢復監聽時可能出現的重複監聽和狀態錯誤。",
+              "ja": "マウスの記録：記録を停止してすぐに再開した際に、マウスの監視が重複したり、状態が正しく表示されなくなったりする問題を修正しました。"
+            }
+          ]
+        },
+        {
+          "kind": "improved",
+          "items": [
+            {
+              "en": "Smoother trackpad scrolling: Continuous scrolling feels more responsive on Dashboard and Heatmap. Records also does less work while scrolling and showing hover details.",
+              "zh-Hans": "触控板滚动更跟手：Dashboard 和 Heatmap 的整页连续滚动更顺滑，Records 在滚动和显示悬停详情时的处理开销也有所减少。",
+              "zh-Hant": "觸控式軌跡板捲動更跟手：Dashboard 和 Heatmap 的整頁連續捲動更順暢，Records 在捲動和顯示游標停留詳情時的處理負擔也有所減少。",
+              "ja": "トラックパッドでのスクロールを改善：Dashboard と Heatmap でページを続けてスクロールした際の動きが滑らかになりました。Records でも、スクロールやポインタを重ねた際の詳細表示に伴う処理を軽くしました。"
+            },
+            {
+              "en": "More fluid transitions: Dashboard curves and numbers animate into their updated values. Selection highlights slide between options, and menu sections open and close more smoothly.",
+              "zh-Hans": "动效衔接更自然：Dashboard 的曲线与数字平滑过渡到新值，选中背景会随选项切换滑动，菜单区块的展开和收起也更连贯。",
+              "zh-Hant": "動效銜接更自然：Dashboard 的曲線與數字平滑過渡到新值，選取背景會隨選項切換滑動，選單區塊的展開和收合也更連貫。",
+              "ja": "滑らかな画面の変化：Dashboard の曲線や数値が新しい値へ滑らかに変化します。選択中の背景が項目間を移動し、メニューの各セクションの開閉も自然につながるようになりました。"
+            },
+            {
+              "en": "Mouse page resizing: Metric cards now move smoothly between three and four columns as you resize the window.",
+              "zh-Hans": "Mouse 页面缩放：调整窗口宽度时，指标卡片会平滑地在三列与四列之间移动。",
+              "zh-Hant": "Mouse 頁面縮放：調整視窗寬度時，指標卡片會平滑地在三欄與四欄之間移動。",
+              "ja": "Mouse ページのサイズ変更：ウインドウの幅を変えると、指標カードが３列と４列の間を滑らかに移動します。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "version": "1.2.0",
+      "build": 49,
+      "sections": [
+        {
+          "kind": "new",
+          "items": [
+            {
+              "en": "History confidence: Uncertain day continuity and missing historical detail are now marked, so you know what your statistics can tell you.",
+              "zh-Hans": "历史精度提示：无法确认的日期连续性和缺失的历史明细会明确标注，读数据时更有底。",
+              "zh-Hant": "歷史精度提示：無法確認的日期連續性和缺失的歷史明細會明確標註，閱讀數據時更有把握。",
+              "ja": "履歴の確かさ：日付の連続性が不明な箇所や欠けている履歴の詳細を明示し、統計から分かる範囲を確認できます。"
+            }
+          ]
+        },
+        {
+          "kind": "fixed",
+          "items": [
+            {
+              "en": "Statistics across time zones: Historical dates and hourly charts keep the time zone in which they were recorded. Keyboard, mouse, app statistics and exports follow the same day rules.",
+              "zh-Hans": "跨时区统计：出差或旅行换了时区，历史日期和小时统计保留当时的归属。键盘、鼠标、应用统计与导出使用一致的日期规则。",
+              "zh-Hant": "跨時區統計：出差或旅行更換時區後，歷史日期和小時統計保留當時的歸屬。鍵盤、滑鼠、App 統計與匯出使用一致的日期規則。",
+              "ja": "タイムゾーンをまたぐ統計：出張や旅行でタイムゾーンが変わっても、過去の日付と時間別統計は記録時の帰属を保ちます。キーボード、マウス、App の統計と書き出しに共通の日付ルールを使います。"
+            },
+            {
+              "en": "Active streaks while traveling: Westward travel can extend a day beyond 24 hours. Crossing the date line eastward no longer breaks a streak just because a local date was skipped.",
+              "zh-Hans": "连续活跃记录：向西旅行可以有超过 24 小时的一天，向东跨过日期变更线也不会仅因跳过一个当地日期而中断记录。",
+              "zh-Hant": "連續活躍記錄：向西旅行可以有超過 24 小時的一天，向東跨越換日線也不會僅因跳過一個當地日期而中斷記錄。",
+              "ja": "旅行中の連続記録：西への移動では一日が24時間を超える場合があります。東へ日付変更線を越えて現地の日付が一日飛んでも、それだけで連続記録は途切れません。"
+            }
+          ]
+        },
+        {
+          "kind": "improved",
+          "items": [
+            {
+              "en": "Responsive upgrades: The first history migration runs in the background with progress shown. Recording starts when the migration is complete.",
+              "zh-Hans": "升级时界面可用：历史库的首次日期归属整理在后台执行，并显示准备进度；整理完成后开始采集。",
+              "zh-Hant": "升級時介面可用：歷史資料庫的首次日期歸屬整理在背景執行，並顯示準備進度；整理完成後開始擷取。",
+              "ja": "応答性を保つアップグレード：履歴の日付帰属の初回整理をバックグラウンドで実行し、進捗を表示します。整理の完了後に記録を開始します。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "version": "1.1.1",
+      "build": 48,
+      "sections": [
+        {
+          "kind": "new",
+          "items": [
+            {
+              "en": "Brief: See a summary of your last session right on the HUD, including keystrokes, average and peak KPM, mouse activity and top apps.",
+              "zh-Hans": "Brief 简报：在 HUD 回顾上一段输入，查看敲击次数、平均与峰值 KPM、鼠标活动和常用 App。",
+              "zh-Hant": "Brief 簡報：在 HUD 回顧上一段輸入，查看敲擊次數、平均與峰值 KPM、滑鼠活動和常用 App。",
+              "ja": "Brief：直前のセッションの打鍵数、平均・最高 KPM、マウス操作、よく使った App を HUD で確認できます。"
+            },
+            {
+              "en": "Full-screen focus: You can now hide the HUD and skip Briefs in full-screen apps.",
+              "zh-Hans": "全屏免打扰：可在全屏应用中隐藏 HUD，并跳过简报。",
+              "zh-Hant": "全螢幕勿擾：可在全螢幕 App 中隱藏 HUD，並略過簡報。",
+              "ja": "全画面に集中：フルスクリーンの App では HUD を非表示にし、Brief をスキップできます。"
+            }
+          ]
+        },
+        {
+          "kind": "fixed",
+          "items": [
+            {
+              "en": "More reliable statistics: Fixed all-time Typing DNA, active streaks and date selection when switching pages, plus HUD stability fixes.",
+              "zh-Hans": "统计更准确：修复 Typing DNA 全时段统计、连续活跃天数和切页日期保留问题，并改善 HUD 稳定性。",
+              "zh-Hant": "統計更準確：修復 Typing DNA 全時段統計、連續活躍天數和切頁日期保留問題，並改善 HUD 穩定性。",
+              "ja": "統計をより正確に：Typing DNA の全期間集計、連続アクティブ日数、ページ切り替え時の日付保持を修正し、HUD の安定性を改善しました。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "version": "1.1.0",
+      "build": 42,
+      "sections": [
+        {
+          "kind": "new",
+          "items": [
+            {
+              "en": "Keyboard Identity: When macOS detects one physical keyboard as multiple devices, you can now group them under a custom name. History, trends, records, and device statistics are combined without rewriting raw data, and the grouping remains fully reversible.",
+              "zh-Hans": "键盘身份：系统把同一把键盘识别成多个设备时，现在可以用自定义名称把它们归到一起。历史敲击、趋势、纪录和设备统计会统一计算，也能随时拆开，不改写原始记录。",
+              "zh-Hant": "鍵盤身分：系統把同一把鍵盤識別成多個裝置時，現在可以用自訂名稱把它們歸在一起。歷史敲擊、趨勢、紀錄和裝置統計會統一計算，也能隨時拆開，不改寫原始記錄。",
+              "ja": "Keyboard Identity：macOS が同じ物理キーボードを複数のデバイスとして認識する場合、カスタム名でひとつにまとめられるようになりました。履歴、傾向、記録、デバイス統計はまとめて集計され、元データを書き換えず、いつでも解除できます。"
+            },
+            {
+              "en": "Complete keyboard management: The new Identity settings page lists every detected keyboard with its VID, PID, and Location ID. Sort by last connected time, lifetime keystrokes, or device identifiers.",
+              "zh-Hans": "完整的键盘管理：设置新增 Identity 页面，集中查看所有检测过的键盘及 VID、PID、Location ID，并按最近接入、累计敲击量或设备标识排序。",
+              "zh-Hant": "完整的鍵盤管理：設定新增 Identity 頁面，集中查看所有偵測過的鍵盤及 VID、PID、Location ID，並依最近連接、累計敲擊量或裝置識別碼排序。",
+              "ja": "キーボード管理：新しい Identity 設定ページで、検出されたすべてのキーボードと VID、PID、Location ID を確認できます。最終接続時刻、累計キーストローク数、デバイス識別子で並べ替えられます。"
+            },
+            {
+              "en": "Identity-based typing sound: Enable or mute typing sounds for an entire keyboard identity instead of configuring each detected device separately.",
+              "zh-Hans": "按身份控制打字音效：同一键盘身份下的设备可以一起启用或静音，不必逐条设置。",
+              "zh-Hant": "按身分控制打字音效：同一鍵盤身分下的裝置可以一起啟用或靜音，不必逐筆設定。",
+              "ja": "Identity 単位のタイプ音：検出されたデバイスを個別に設定せず、キーボード Identity 全体でタイプ音を有効化またはミュートできます。"
+            },
+            {
+              "en": "Identity-aware exports: CSV exports now include Keyboard Identity IDs and names while preserving raw device details for traceability.",
+              "zh-Hans": "导出保留身份信息：CSV 新增 Keyboard Identity ID 与名称，同时保留原始设备明细，便于追溯和分析。",
+              "zh-Hant": "匯出保留身分資訊：CSV 新增 Keyboard Identity ID 與名稱，同時保留原始裝置明細，方便追溯和分析。",
+              "ja": "Identity 対応の書き出し：CSV に Keyboard Identity の ID と名前を追加しながら、追跡と分析に必要な元のデバイス明細も保持します。"
+            }
+          ]
+        },
+        {
+          "kind": "fixed",
+          "items": [
+            {
+              "en": "Unified duplicate keyboard statistics: Once devices are assigned to the same identity, the Keyboards page and statistics treat them as one keyboard.",
+              "zh-Hans": "重复键盘统计可以合并：归入同一身份后，Keyboards 页面和各项统计不再把它们当作多把键盘重复展示。",
+              "zh-Hant": "重複鍵盤統計可以合併：歸入同一身分後，Keyboards 頁面和各項統計不再把它們當作多把鍵盤重複顯示。",
+              "ja": "重複したキーボード統計を統合：同じ Identity に割り当てたデバイスは、Keyboards ページと各種統計でひとつのキーボードとして扱われます。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "version": "1.0.1",
+      "build": 41,
+      "sections": [
+        {
+          "kind": "fixed",
+          "items": [
+            {
+              "en": "Smoother keyboard recovery: RuaKey now reacts to HID device changes immediately and retries briefly when another client temporarily owns a device. Karabiner and Bluetooth reconnects no longer wait on a long polling cycle.",
+              "zh-Hans": "键盘恢复更顺：RuaKey 现在会立即响应 HID 设备变化；设备暂时被其他客户端占用时，也会进行短时重试。Karabiner 和蓝牙键盘重连不再等待长周期轮询。",
+              "zh-Hant": "鍵盤復原更順：RuaKey 現在會立即回應 HID 裝置變化；裝置暫時被其他用戶端佔用時，也會進行短時重試。Karabiner 和藍牙鍵盤重新連線不再等待長週期輪詢。",
+              "ja": "キーボードの復旧をよりスムーズに：HID デバイスの変化にすぐ反応し、ほかのクライアントが一時的にデバイスを使用中でも短時間の再試行を行います。Karabiner や Bluetooth キーボードの再接続で長いポーリングを待つ必要がなくなりました。"
+            },
+            {
+              "en": "Clearer device labels: Known Karabiner virtual keyboards are now shown as Virtual instead of Unknown.",
+              "zh-Hans": "设备标识更清楚：已识别的 Karabiner 虚拟键盘现在显示为 Virtual，不再显示 Unknown。",
+              "zh-Hant": "裝置標示更清楚：已識別的 Karabiner 虛擬鍵盤現在顯示為 Virtual，不再顯示 Unknown。",
+              "ja": "デバイス表示を明確に：認識された Karabiner 仮想キーボードが Unknown ではなく Virtual と表示されるようになりました。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "version": "1.0.0",
+      "build": 40,
+      "sections": [
+        {
+          "kind": "new",
+          "items": [
+            {
+              "en": "Developer ID signed and Apple notarized: RuaKey 1.0 now passes Gatekeeper normally. When moving from a legacy build, macOS may ask for Input Monitoring one final time. After that, routine updates keep a stable identity and should not require permission again.",
+              "zh-Hans": "正式签名与 Apple 公证：RuaKey 1.0 现在可以直接通过 Gatekeeper。首次从旧版升级时，macOS 可能会要求最后授权一次「输入监听」；完成后，后续更新会保持稳定身份，不再反复授权。",
+              "zh-Hant": "正式簽署與 Apple 公證：RuaKey 1.0 現在可以直接通過 Gatekeeper。首次從舊版升級時，macOS 可能會要求最後授權一次「輸入監控」；完成後，後續更新會保持穩定身分，不再反覆授權。",
+              "ja": "Developer ID 署名と Apple 公証：RuaKey 1.0 は Gatekeeper を通常どおり通過します。旧ビルドから初めて更新する際、macOS から「入力モニタリング」の許可を最後にもう一度求められる場合があります。その後の通常アップデートでは App の識別情報が維持され、再許可は不要です。"
+            }
+          ]
+        },
+        {
+          "kind": "fixed",
+          "items": [
+            {
+              "en": "A clearer permission guide: The guide now appears only when Input Monitoring is denied. Most people only need to turn RuaKey on, while legacy builds still have a recovery path when needed.",
+              "zh-Hans": "权限引导更清楚：引导页只在「输入监听」被拒绝时出现。正常情况只需打开 RuaKey 开关；旧版迁移异常时，仍会告诉你如何恢复。",
+              "zh-Hant": "權限引導更清楚：引導頁只在「輸入監控」被拒絕時顯示。一般情況只需開啟 RuaKey；舊版遷移異常時，仍會告訴你如何復原。",
+              "ja": "権限ガイドをより明確に：ガイドは「入力モニタリング」が拒否された場合にだけ表示されます。通常は RuaKey をオンにするだけで済み、旧ビルドからの移行に失敗した場合も復旧手順を確認できます。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "version": "0.6.11",
+      "build": 39,
+      "sections": [
+        {
+          "kind": "fixed",
+          "items": [
+            {
+              "en": "Keeps counting after wake: When some USB keyboards reconnect after screen sleep, RuaKey now rebuilds monitoring automatically instead of showing Listening while missing input.",
+              "zh-Hans": "唤醒后继续记录：部分 USB 键盘在屏幕休眠后重新连接时，RuaKey 会自动重建监听，不再显示 Listening 却漏记输入。",
+              "zh-Hant": "喚醒後繼續記錄：部分 USB 鍵盤在螢幕休眠後重新連線時，RuaKey 會自動重建監聽，不再顯示 Listening 卻漏記輸入。",
+              "ja": "スリープ復帰後も記録を継続：一部の USB キーボードが画面スリープ後に再接続された場合、RuaKey は監視を自動的に再構築します。Listening と表示されたまま入力を取りこぼすことがなくなりました。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "version": "0.6.10",
+      "build": 38,
+      "sections": [
+        {
+          "kind": "fixed",
+          "items": [
+            {
+              "en": "The HUD follows your work: On multi-display setups, the HUD now follows the active window and finds the right position again after displays or resolutions change.",
+              "zh-Hans": "HUD 跟着你走：多屏使用时，HUD 会跟随当前活跃窗口换屏；显示器接入、断开或调整分辨率后，也会重新找对位置。",
+              "zh-Hant": "HUD 跟著你走：多螢幕使用時，HUD 會跟隨目前作用中的視窗換螢幕；顯示器接入、斷開或調整解析度後，也會重新找對位置。",
+              "ja": "HUD が作業を追いかけます：複数ディスプレイ環境では、HUD が現在アクティブなウインドウに合わせて移動します。ディスプレイの接続、取り外し、解像度変更後も、正しい位置に配置し直します。"
+            },
+            {
+              "en": "Smoother after wake: Permission checks, active-window lookup, and app icon colors now load in the background, so slow macOS services no longer hold up the interface.",
+              "zh-Hans": "唤醒后更顺：权限检查、活跃窗口定位和应用图标取色改到后台处理。Mac 刚睡醒、系统服务反应慢时，RuaKey 不会再被这些查询拖住。",
+              "zh-Hant": "喚醒後更順：權限檢查、作用中視窗定位和 App 圖示取色改到背景處理。Mac 剛睡醒、系統服務反應慢時，RuaKey 不會再被這些查詢拖住。",
+              "ja": "スリープ復帰後もスムーズに：権限チェック、アクティブウインドウの検出、App アイコンの色抽出をバックグラウンド処理に変更しました。復帰直後に macOS の応答が遅くても、RuaKey の画面操作を妨げません。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "version": "0.6.9",
+      "build": 37,
+      "sections": [
+        {
+          "kind": "fixed",
+          "items": [
+            {
+              "en": "Fixed a HUD styling issue.",
+              "zh-Hans": "修复了一个 HUD 的样式错误。",
+              "zh-Hant": "修復了一個 HUD 的樣式錯誤。",
+              "ja": "HUD の表示の不具合を修正しました。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "version": "0.6.8",
+      "build": 36,
+      "sections": [
+        {
+          "kind": "fixed",
+          "items": [
+            {
+              "en": "A cleaner HUD: Removed the breathing line and green listening light. The numbers and key glow stay the same.",
+              "zh-Hans": "HUD 清爽了一点：移除顶部呼吸线和绿色监听灯，数据与按键光影保持不变。",
+              "zh-Hant": "HUD 清爽了一點：移除頂部呼吸線和綠色監聽燈，資料與按鍵光影保持不變。",
+              "ja": "HUD を少しすっきり：上部の明滅ラインと緑色のリスニングランプをなくしました。数値表示とキー位置の光はそのままです。"
+            },
+            {
+              "en": "More reliable records: Improved saving when quitting, erasing data, and crossing midnight. Fewer missing counts, fewer ghosts.",
+              "zh-Hans": "记录更稳：优化退出、清除数据和跨日时的保存。少丢数，也少闹鬼。",
+              "zh-Hant": "記錄更穩：改善退出、清除資料和跨日時的儲存。少漏數，也少鬧鬼。",
+              "ja": "記録をより確実に：終了、データ消去、日付をまたぐときの保存を改善しました。集計漏れも、幽霊も減りました。"
+            }
+          ]
+        },
+        {
+          "kind": "improved",
+          "items": [
+            {
+              "en": "A little easier on the CPU: RuaKey does less work while idle or while the HUD stays open. Its job is to count keys, not warm the Mac.",
+              "zh-Hans": "少吃一点 CPU：降低空闲和 HUD 常驻时的资源占用。RuaKey 负责数按键，不负责给 Mac 加热。",
+              "zh-Hant": "少吃一點 CPU：降低閒置和 HUD 常駐時的資源使用。RuaKey 負責數按鍵，不負責替 Mac 加熱。",
+              "ja": "CPU を少し控えめに：アイドル時や HUD の常時表示中の負荷を減らしました。RuaKey の仕事はキーを数えることで、Mac を温めることではありません。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "version": "0.6.7",
+      "build": 35,
+      "sections": [
+        {
+          "kind": "new",
+          "items": [
+            {
+              "en": "After an update, RuaKey now shows you what changed right away, no need to dig through release notes. Reopen it anytime from Settings ▸ About ▸ What's New; follows your app language.",
+              "zh-Hans": "更新完第一次启动，直接告诉你这版改了什么，不用再去翻 release note。想回看时，设置 ▸ About ▸ What's New 随时打开；四语跟随界面语言。",
+              "zh-Hant": "更新完第一次啟動，直接告訴你這版改了什麼，不用再去翻 release note。想回看時，設定 ▸ About ▸ What's New 隨時打開；四語跟隨介面語言。",
+              "ja": "アップデート後の初回起動で、このバージョンの変更点をすぐお知らせします。設定 ▸ About ▸ What's New からいつでも見返せます。表示は言語設定に従います。"
+            }
+          ]
+        },
+        {
+          "kind": "fixed",
+          "items": [
+            {
+              "en": "Permission guide, redone: the four steps now live in one clean card. Steps 1 and 3 are clickable rows that jump straight to System Settings or reveal RuaKey.app in Finder, and the copy reads better too.",
+              "zh-Hans": "权限引导页重做：四个步骤收进一张清单卡，第 1、3 步整行可点，一下就跳到系统设置、或在 Finder 里定位 RuaKey.app；文案也顺口多了。",
+              "zh-Hant": "權限引導頁重做：四個步驟收進一張清單卡，第 1、3 步整行可點，一下就跳到系統設定、或在 Finder 裡定位 RuaKey.app；文案也順口多了。",
+              "ja": "権限ガイドを刷新：4 つの手順を 1 枚のカードにまとめました。手順 1 と 3 は行ごとクリックでシステム設定や Finder の RuaKey.app へ直行。文言も読みやすくなりました。"
+            },
+            {
+              "en": "Tidier Settings actions: Open, Reveal, Export, Erase and Check for updates are now full clickable rows instead of a ragged line-up of small buttons.",
+              "zh-Hans": "设置页小按钮清理：「打开、显示、导出、清除、检查更新」全部改成整行可点，告别一排长短不齐的小按钮。",
+              "zh-Hant": "設定頁小按鈕清理：「打開、顯示、匯出、清除、檢查更新」全部改成整行可點，告別一排長短不齊的小按鈕。",
+              "ja": "設定画面のアクションを整理：「開く・表示・書き出し・消去・アップデート確認」はすべて行ごとクリックに。長さがバラバラな小さいボタンとはお別れです。"
+            },
+            {
+              "en": "Fresh installer look: the DMG drag-to-install background now matches the app's keycap icon and terminal style, pixel arrow included.",
+              "zh-Hans": "安装盘背景换新：DMG 拖拽安装页跟上了现在的键帽图标和终端风格，像素箭头指路。",
+              "zh-Hant": "安裝盤背景換新：DMG 拖曳安裝頁跟上了現在的鍵帽圖示和終端風格，像素箭頭指路。",
+              "ja": "インストーラー（DMG）の背景を一新：キーキャップアイコンとターミナル調のデザインに合わせ、ピクセルの矢印が道案内します。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "version": "0.6.6",
+      "build": 34,
+      "sections": [
+        {
+          "kind": "improved",
+          "items": [
+            {
+              "en": "Word-count milestones now read as \"≈ N × <a book>\" ladders instead of a blunt percentage — and pick books that fit your language.",
+              "zh-Hans": "字数记录改成「≈ N × 某著作」的阶梯，不再是生硬的百分比，书目也按你的语言挑选。",
+              "zh-Hant": "字數記錄改成「≈ N × 某著作」的階梯，不再是生硬的百分比，書目也依你的語言挑選。",
+              "ja": "文字数の記録が「≈ N × ある著作」の段階表示になり、素っ気ないパーセント表示をやめました。書目も言語に合わせて選びます。"
+            }
+          ]
+        },
+        {
+          "kind": "fixed",
+          "items": [
+            {
+              "en": "The TOP SCREEN display name now refreshes to follow your current language.",
+              "zh-Hans": "TOP SCREEN 的屏幕名现在会跟随当前语言刷新。",
+              "zh-Hant": "TOP SCREEN 的螢幕名稱現在會跟隨目前語言重新整理。",
+              "ja": "TOP SCREEN のディスプレイ名が、現在の言語に合わせて更新されるようになりました。"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "source": "https://github.com/phosphor-icons/core",
+  "weight": "bold",
+  "icons": {
+    "calendar": "calendar-blank",
+    "activity": "pulse",
+    "delete": "backspace",
+    "reset": "arrow-counter-clockwise",
+    "faq": "chat-text",
+    "changelog": "notebook",
+    "language": "globe",
+    "download": "download-simple",
+    "dashboard": "squares-four",
+    "keyboard": "keyboard",
+    "mouse": "mouse-simple",
+    "apps": "squares-four",
+    "clock": "clock",
+    "mac": "app-window",
+    "shield": "shield-check",
+    "local": "hard-drives",
+    "lock": "lock-key",
+    "trophy": "trophy",
+    "star": "star",
+    "fingerprint": "fingerprint",
+    "github": "github-logo",
+    "gift": "gift",
+    "cpu": "cpu",
+    "new": "sparkle",
+    "fixed": "wrench",
+    "improved": "trend-up"
+  }
+}

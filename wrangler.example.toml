@@ -1,0 +1,9 @@
+# Copy to wrangler.toml and choose a unique Worker name.
+name = "replace-with-your-worker-name"
+compatibility_date = "2026-07-01"
+
+[build]
+command = "python3 site/build.py && python3 scripts/check_ga4.py site"
+
+[assets]
+directory = "./site"

@@ -1,0 +1,11 @@
+/* Real variable weights, self-hosted. No browser-synthesized bold. */
+@font-face{font-family:'RuaKey Sans';src:url(data:font/woff2;base64,{{INTER_B64}}) format('woff2');font-weight:100 900;font-style:normal;font-display:swap}
+@font-face{font-family:'RuaKey CJK';src:url(data:font/woff2;base64,{{CJK_SANS_B64}}) format('woff2');font-weight:100 900;font-style:normal;font-display:swap}
+@font-face{font-family:'Boutique Bitmap';src:url(data:font/woff2;base64,{{CJK_PIXEL_B64}}) format('woff2');font-weight:400;font-style:normal;font-display:swap}
+:root{--heading:'RuaKey Sans','RuaKey CJK',sans-serif;--heading-weight:900;--icon-stroke:2}
+body{font-family:'RuaKey Sans','RuaKey CJK',var(--body);font-synthesis:none}
+h1,h2,h3,h4,.brand,.nav-links,.nav-cta,.btn{font-family:var(--heading)}
+h1{font-weight:var(--heading-weight);font-optical-sizing:auto}
+h2,h3{font-weight:800}
+.product-demo{--display:'Departure Mono','Boutique Bitmap',var(--mono);font-synthesis:none}
+.product-demo .wm-head h4{font-family:var(--display);font-weight:400}

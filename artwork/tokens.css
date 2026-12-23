@@ -1,0 +1,122 @@
+/* ============================================================
+   RuaKey Design System v3 — Design Tokens
+   底色与字体延续 v2 (Catppuccin Mocha + Departure Mono)，
+   本次重构：色彩语义双轨制 / 4pt 间距 scale / 字号层级 / 更现代的层次。
+   ============================================================ */
+
+@font-face {
+  font-family: 'Departure Mono';
+  src: url('fonts/DepartureMono-Regular.otf') format('opentype');
+  font-weight: 400;
+  font-display: swap;
+}
+
+:root {
+  /* ---------- 1. 背景四层（不变，Catppuccin Mocha） ---------- */
+  --bg-well:      #11111B;  /* 凹陷面：仪表槽、输入框、图表深底 */
+  --bg-base:      #181825;  /* 窗口底 */
+  --bg-panel:     #1E1E2E;  /* 卡片 */
+  --bg-panel-hi:  #232336;  /* 卡片 hover */
+  --bg-elevated:  #313244;  /* 选中态 / 键帽面 / tooltip 底 */
+  --bg-popover:   #24243A;  /* 浮层（菜单、popover、tooltip 容器） */
+
+  /* ---------- 2. 文本三级（不变） ---------- */
+  --text-1: #CDD6F4;
+  --text-2: #A6ADC8;
+  --text-3: #7F849C;
+
+  /* ---------- 3. 色彩语义 · 双轨制 ----------
+     A 轨「数据域」：颜色 = 数据的身份，全 App 固定，可作图表填充。
+     B 轨「状态/判断」：颜色 = 系统状态或好坏判断，只许做小型标记
+       （状态灯、徽标、记录点、描边），绝不填充图表面积。     */
+
+  /* A 轨 — 数据域色 (domain hues) */
+  --dom-keys:   #FAB387;  /* peach    — 击键（品牌色 = 主数据域） */
+  --dom-mouse:  #74C7EC;  /* sapphire — 鼠标点击 */
+  --dom-scroll: #89DCEB;  /* sky      — 滚动（鼠标的亲缘色） */
+  --dom-time:   #CBA6F7;  /* mauve    — 时间/时长/session */
+
+  /* A 轨 — 分类序列色（app / 键盘等离散系列，按序取用；top 5 + Other） */
+  --cat-1: #FAB387;  /* peach    */
+  --cat-2: #74C7EC;  /* sapphire */
+  --cat-3: #CBA6F7;  /* mauve    */
+  --cat-4: #F5C2E7;  /* pink     */
+  --cat-5: #B4BEFE;  /* lavender */
+  --cat-other: #585B70; /* surface2 — “其他”桶，永远最末 */
+
+  /* B 轨 — 状态色 (status) */
+  --st-live:   #A6E3A1;  /* green  — 正在发生：listening、live 读数、在线设备 */
+  --st-paused: #F9E2AF;  /* yellow — 暂停/注意 */
+  --st-error:  #F38BA8;  /* red    — denied / 错误 */
+  --st-idle:   #7F849C;  /* gray   — 空闲/无数据 */
+
+  /* B 轨 — 判断色 (judgment，仅 trend 徽标/delta 文字)
+     不复用 green/red：teal/maroon 专属于「优于/劣于基线」，
+     green 只剩 live、red 只剩 error —— 全色板一色相一语义。 */
+  --jd-better: #94E2D5;  /* teal   */
+  --jd-worse:  #EBA0AC;  /* maroon */
+
+  /* B 轨 — 成就色 (achievement，记录/达标/里程碑)
+     ⚠ yellow 是全表唯一共享色相（st-paused ＋ ach-gold），靠形态互斥消歧义：
+     paused 只做窗口状态区的灯；gold 只做图表注记（★/记录刻度线）。 */
+  --ach-gold: #F9E2AF;  /* yellow — 奖杯、记录标记线、达标徽标 */
+
+  /* 品牌强调（UI chrome：导航选中、链接、focus 环）= 主数据域色 */
+  --accent: var(--dom-keys);
+  --on-accent: #181825;
+
+  /* ---------- 4. 结构线 ---------- */
+  --line-soft:   rgba(205, 214, 244, 0.07);
+  --line:        rgba(205, 214, 244, 0.11);
+  --line-strong: rgba(205, 214, 244, 0.22);
+  --inset-hi:    rgba(205, 214, 244, 0.05); /* 卡片顶部 1px 内高光 */
+
+  /* ---------- 5. 间距 scale (4pt 网格 · 疏朗档) ---------- */
+  --sp-1: 4px;    /* 微：图标↔文字、徽标内 */
+  --sp-2: 8px;    /* 标签↔数值 */
+  --sp-3: 12px;   /* 卡片内同组元素 */
+  --sp-4: 16px;   /* 卡片间 gap、卡片头↔主体、section 标题↔内容 */
+  --sp-5: 20px;   /* — */
+  --sp-6: 24px;   /* 卡片内边距、窗口边距 */
+  --sp-7: 32px;   /* 卡片内大分组 */
+  --sp-8: 48px;   /* section 之间 */
+  --sp-9: 64px;   /* 页面级留白 */
+
+  /* ---------- 6. 圆角 scale ---------- */
+  --r-1: 6px;    /* chip、小控件、键帽面 */
+  --r-2: 8px;    /* 按钮、输入框、分段控件 */
+  --r-3: 12px;   /* 卡片 */
+  --r-4: 16px;   /* 浮层、modal */
+  --r-pill: 999px;
+
+  /* ---------- 7. 字号层级 ----------
+     Departure Mono 只许 ≥20px（像素字小号发糊）；
+     SF Mono 管一切行内数据；SF Pro 管正文。 */
+  --font-display: 'Departure Mono', ui-monospace, monospace;
+  --font-mono: 'SF Mono', ui-monospace, 'JetBrains Mono', Menlo, monospace;
+  --font-sans: -apple-system, 'SF Pro Text', 'Helvetica Neue', system-ui, sans-serif;
+
+  --t-d1: 44px;  /* display-1  hero 数字（仪表盘首屏唯一） */
+  --t-d2: 28px;  /* display-2  卡片主数值 */
+  --t-d3: 20px;  /* display-3  section 标题 */
+  --t-m1: 14px;  /* mono-1     行内主数据、表格数值 */
+  --t-m2: 12px;  /* mono-2     次级数据、坐标轴、图例 */
+  --t-m3: 10px;  /* mono-3     微读数（仅 tooltip / 轴刻度） */
+  --t-b1: 14px;  /* body-1     正文、设置项 */
+  --t-b2: 13px;  /* body-2     说明文字、caption */
+  --t-l1: 11px;  /* label      全大写小标签，semibold +0.08em */
+
+  /* ---------- 8. 阴影 / 层次 ---------- */
+  --sh-card: 0 1px 0 rgba(0,0,0,0.25);
+  --sh-card-hover: 0 4px 16px rgba(0,0,0,0.35), 0 1px 0 rgba(0,0,0,0.25);
+  --sh-popover: 0 12px 40px rgba(0,0,0,0.5), 0 2px 8px rgba(0,0,0,0.3);
+  --glow-accent: 0 0 12px rgba(250, 179, 135, 0.28);
+  --glow-live: 0 0 8px rgba(166, 227, 161, 0.45);
+
+  /* ---------- 9. 动效 token ---------- */
+  --dur-1: 120ms;  /* hover、按压 */
+  --dur-2: 240ms;  /* 元素进出、展开 */
+  --dur-3: 480ms;  /* 图表生长、数字滚动 */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.3, 0.5, 1);
+}

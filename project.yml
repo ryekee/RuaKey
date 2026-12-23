@@ -1,0 +1,116 @@
+name: RuaKey
+options:
+  bundleIdPrefix: com.ryekee
+  deploymentTarget:
+    macOS: "15.0"   # SwiftData #Index 需要 15+(2026-06-10 升,放弃 macOS 14)
+  developmentLanguage: en
+  createIntermediateGroups: true
+  groupSortPosition: top
+settings:
+  base:
+    SWIFT_VERSION: "5.10"
+    MARKETING_VERSION: "1.6.0"
+    CURRENT_PROJECT_VERSION: "54"
+    GENERATE_INFOPLIST_FILE: NO
+    ENABLE_HARDENED_RUNTIME: YES
+    CODE_SIGN_STYLE: Automatic
+    CODE_SIGN_IDENTITY: "-"
+  configs:
+    Debug:
+      SWIFT_ACTIVE_COMPILATION_CONDITIONS: "$(inherited) DEBUG"
+    Release:
+      ARCHS: arm64
+packages:
+  Sparkle:
+    url: https://github.com/sparkle-project/Sparkle
+    exactVersion: "2.9.2"
+# 显式 scheme:加了测试 target 后,`xcodebuild test -scheme RuaKey` 要能带起 RuaKeyTests。
+# (xcodegen 自动 scheme 不含测试 target;package.sh 的 Release 构建走 archive/profile config,不受影响)
+schemes:
+  RuaKey:
+    build:
+      targets:
+        RuaKey: all
+    run:
+      config: Debug
+    test:
+      config: Debug
+      targets:
+        - RuaKeyTests
+    profile:
+      config: Release
+    archive:
+      config: Release
+targets:
+  RuaKey:
+    type: application
+    platform: macOS
+    sources:
+      - path: RuaKey
+        excludes:
+          - "Info.plist"
+          - "RuaKey.entitlements"
+          - "Resources/Sounds"          # 改用 folder reference 保留 <pack>/ 目录结构(否则各包同名 1.wav 打平到根会撞名)
+          - "Resources/BuddyScene"
+      - path: RuaKey/Resources/Sounds
+        type: folder
+      - path: RuaKey/Resources/BuddyScene
+        type: folder
+      - path: artwork/shiba/shibaCompanionCartoonPoses.png
+        buildPhase: resources
+    dependencies:
+      - package: Sparkle
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.ryekee.RuaKey
+        PRODUCT_NAME: RuaKey
+        INFOPLIST_FILE: RuaKey/Info.plist
+        CODE_SIGN_ENTITLEMENTS: RuaKey/RuaKey.entitlements
+        LD_RUNPATH_SEARCH_PATHS: "$(inherited) @executable_path/../Frameworks"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ENABLE_APP_SANDBOX: NO
+        SWIFT_EMIT_LOC_STRINGS: YES
+      configs:
+        Debug:
+          # Ad-hoc builds, including the XCTest host, have their own macOS identity.
+          PRODUCT_BUNDLE_IDENTIFIER: com.ryekee.RuaKey.Debug
+    info:
+      path: RuaKey/Info.plist
+      properties:
+        CFBundleName: RuaKey
+        CFBundleDisplayName: RuaKey
+        CFBundleShortVersionString: "$(MARKETING_VERSION)"
+        CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
+        CFBundleIdentifier: "$(PRODUCT_BUNDLE_IDENTIFIER)"
+        CFBundleExecutable: "$(EXECUTABLE_NAME)"
+        CFBundlePackageType: "APPL"
+        # 声明式注册打包字体(Departure Mono 在 Resources 根)。macOS 启动 pre-main 自动注册,
+        # 不依赖 app 代码——否则没装该字体的机器会回退系统字。"." = Resources 根。
+        ATSApplicationFontsPath: "."
+        LSMinimumSystemVersion: "$(MACOSX_DEPLOYMENT_TARGET)"
+        NSHumanReadableCopyright: "© 2026 ryekee"
+        # 基准值 = 英文(默认语言);四语言完整版在 Resources/InfoPlist.xcstrings,TCC 弹窗按系统语言取。
+        # 逐字一致要求:xcstrings 的 en 条目必须与这里完全相同;zh-Hans 条目保留原中文措辞。
+        NSInputMonitoringUsageDescription: "RuaKey counts keystrokes on this Mac: key codes, categories, and devices, all aggregated by day. It never records the order or timing of your keys, so nothing you type can be reconstructed. Your input data stays on this Mac and is never uploaded; the only network access is checking for and downloading app updates."
+        # Sparkle 自动更新(GitHub Releases + EdDSA 签名)
+        SUFeedURL: "https://github.com/ryekee/RuaKey/releases/latest/download/appcast.xml"
+        SUPublicEDKey: "qYIaijeRaSneQdEWZQjIr8Ww7TUAdf1cdnCILGdyQJ4="
+        SUEnableAutomaticChecks: true
+        SUScheduledCheckInterval: 86400
+  # 单元测试(host = RuaKey.app,@testable import 全模块符号)。AppState 有 isRunningTests
+  # 守卫:测试进程里不真开 HID 监听 / 弹 onboarding / 起 HUD。测试一律用自建 in-memory
+  # ModelContainer,不碰真实 store。
+  RuaKeyTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources:
+      - path: RuaKeyTests
+    dependencies:
+      - target: RuaKey
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.ryekee.RuaKeyTests
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/RuaKey.app/Contents/MacOS/RuaKey"
+        BUNDLE_LOADER: "$(TEST_HOST)"
+        LD_RUNPATH_SEARCH_PATHS: "$(inherited) @executable_path/../Frameworks @loader_path/../Frameworks"

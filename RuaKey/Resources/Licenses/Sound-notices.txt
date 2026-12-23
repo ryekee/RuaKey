@@ -1,0 +1,25 @@
+Keyboard sounds from Mechvibes (https://mechvibes.com)
+Copyright (c) Hai Nguyen. Licensed under CC BY 4.0.
+https://creativecommons.org/licenses/by/4.0/
+https://github.com/hainguyents13/mechvibes/tree/7074575c7af03f9ea644e8fee3cdbd564b453a0f/soundpacks
+
+The recordings for black_abs, black_pbt, blue_abs, blue_pbt, brown_abs,
+brown_pbt, crystal_purple, oreo, purple_hybrid_pbt and red_abs were
+segmented and converted from OGG to individual WAV files. RuaKey uses the
+files distributed by Thock without further audio modifications.
+
+The Thock manifests are preserved as provenance. Their labels describe
+upstream claims and do not override separate licenses for recordings.
+https://github.com/kamillobinski/thock-soundpacks/tree/213e1443c5005a99d5e51b46e31e17f30e4d752a
+
+Other sources
+- red_pbt comes from the historical Mechvibes collection. The current
+  soundpack notice does not establish coverage of this removed recording.
+- alpaca, box_navy, buckling_spring, cream, holy_panda, ink_black, ink_red,
+  skcm_blue, turquoise_tealios and unknown originate in tplai/kbsim.
+  https://github.com/tplai/kbsim
+- webdevcody_unknown originates in Web Dev Cody's Type Joy.
+  https://github.com/webdevcody/type-joy
+
+The included MIT notices for upstream software do not establish the
+redistribution rights for independently sourced recordings.

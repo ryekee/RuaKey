@@ -1,0 +1,11 @@
+*.py
+*.css
+*.js
+*.json
+*.md
+*.template.html
+assets/
+.assetsignore
+.DS_Store
+__pycache__/
+tests/

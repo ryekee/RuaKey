@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RuaKey - your private keystroke tracker</title>
+<meta name="description" content="RuaKey is a macOS app that counts how much you type and shows it back to you: keys per minute, heat-mapped keys, which apps and which keyboards. It all runs on your Mac and never sees the words.">
+<meta name="theme-color" content="#FCF7EF">
+<meta property="og:title" content="RuaKey - your private keystroke tracker">
+<meta property="og:description" content="A macOS dashboard for how much you type, when, and on which keyboard. It runs on your Mac and never sees the words.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ruakey.ryek.ee/">
+<meta property="og:locale" content="en_US">
+<link rel="canonical" href="https://ruakey.ryek.ee/">
+<link rel="alternate" hreflang="en" href="https://ruakey.ryek.ee/">
+<link rel="alternate" hreflang="zh-Hans" href="https://ruakey.ryek.ee/zh-hans/">
+<link rel="alternate" hreflang="zh-Hant" href="https://ruakey.ryek.ee/zh-hant/">
+<link rel="alternate" hreflang="ja" href="https://ruakey.ryek.ee/ja/">
+<link rel="alternate" hreflang="x-default" href="https://ruakey.ryek.ee/">
+<link rel="icon" href="data:image/png;base64,{{LOGO_B64}}">
+<link rel="apple-touch-icon" href="data:image/png;base64,{{LOGO_B64}}">
+<style>
+{{SITE_CSS}}
+{{TYPE_CSS}}
+</style>
+{{ANALYTICS}}
+</head>
+<body id="top">
+<a class="skip-link" href="#main">Skip to content</a>
+{{HEADER}}
+
+<main id="main"><!-- FAQ -->
+<section class="faq-page" id="faq">
+  <div class="wrap faq-layout reading-width">
+    <div class="sec-head">
+      <p class="section-label">A few good questions</p>
+      <h1>FAQs</h1>
+    </div>
+    <div class="faq-list">
+      <details><summary>Does RuaKey record what I type?</summary><div class="ans">No. It stores <em style="font-style:normal;color:var(--tPrimary)">categories</em> of keys (letter, digit, backspace, space, modifier, and so on), bucketed by time and by device. It doesn't keep the actual characters, and it doesn't keep the order you pressed them in. The bar we hold ourselves to: you shouldn't be able to rebuild a word from anything in the database.</div></details>
+      <details><summary>Is it really all local?</summary><div class="ans">Yes. Your statistics stay on your Mac and are never uploaded. The only network connection is for checking and downloading app updates. Automatic checks can be turned off in Settings.</div></details>
+      <details><summary>Why does it need Input Monitoring permission?</summary><div class="ans">Reading keyboard metadata straight from the hardware (through <code>IOHIDManager</code>) is the only way to tell physical keyboards apart by vendor and product ID, and macOS puts that behind the Input Monitoring permission. RuaKey won't quietly fall back to a weaker API that can't see the difference between your boards.</div></details>
+      <details><summary>Why do I have to restart the app after granting permission?</summary><div class="ans">That's a macOS rule, not our choice. Permission for this kind of monitoring only kicks in on the next launch. So grant it, quit RuaKey, and open it again.</div></details>
+      <details><summary>Is it free?</summary><div class="ans">Yes, free. Grab the DMG from GitHub Releases and that's it. No account, no license key.</div></details>
+      <details><summary>What are the system requirements?</summary><div class="ans">The latest version requires macOS 15 (Sequoia) or later on a Mac with Apple silicon.</div></details>
+      <details><summary>How does it tell my keyboards apart?</summary><div class="ans">By the hardware IDs each keyboard reports (vendor, product, serial). Your built-in MacBook keyboard, an external mechanical, a split board: each gets its own identity and its own stats. One catch, some KVMs and keyboard-sharing adapters merge boards at the hardware level, and no software can pull them back apart.</div></details>
+      <details><summary>Can I delete my data?</summary><div class="ans">Anytime. Settings has an <code>Erase All</code> action that wipes the local database clean.</div></details>
+    </div>
+  </div>
+</section></main>
+{{FOOTER}}
+
+<script>
+{{MENU_JS}}
+</script>
+</body>
+</html>
