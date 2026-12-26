@@ -1,40 +1,98 @@
 import Sparkle
 import SwiftUI
 
-/// Sparkle 自动更新封装(单例)。`SPUStandardUpdaterController` 在 init 时启动 updater——
-/// 按 Info.plist 的 `SUFeedURL`(GitHub Releases 的 appcast)+ `SUPublicEDKey`(EdDSA 公钥)
-/// 做计划检查与验签下载。首次启动会弹一次「是否自动检查更新」(标准 Sparkle 行为)。
-///
-/// 隐私:这是 app 唯一的网络出口——只向 GitHub 查/下更新,**绝不发送任何按键数据**。
-/// 用户可在设置里关掉自动检查。
+/// Sparkle remains the only network client. Notes arrive inside the appcast.
 @MainActor
 final class AppUpdater {
     static let shared = AppUpdater()
-
-    private let controller: SPUStandardUpdaterController?
+    private let updater: SPUUpdater?
 
     private init() {
         guard !AppState.isBriefPreview, !AppState.isRunningTests else {
-            controller = nil
+            updater = nil
             return
         }
-        controller = SPUStandardUpdaterController(
-            startingUpdater: true,
-            updaterDelegate: nil,
-            userDriverDelegate: nil
-        )
+        let driver = UpdateDriver(hostBundle: .main, delegate: nil)
+        updater = SPUUpdater(hostBundle: .main, applicationBundle: .main, userDriver: driver, delegate: nil)
+        do { try updater?.start() }
+        catch { NSLog("Sparkle startup failed: %@", error.localizedDescription) }
     }
 
-    /// 用户手动「检查更新」—— 弹标准 Sparkle UI(有更新→提示下载,无→提示已是最新)。
-    func checkForUpdates() {
-        controller?.updater.checkForUpdates()
-    }
+    func checkForUpdates() { updater?.checkForUpdates() }
 
-    /// 是否后台自动检查更新(设置开关绑定它,落到 Sparkle 自己的偏好存储)。
     var automaticallyChecks: Bool {
-        get { controller?.updater.automaticallyChecksForUpdates ?? false }
-        set { controller?.updater.automaticallyChecksForUpdates = newValue }
+        get { updater?.automaticallyChecksForUpdates ?? false }
+        set { updater?.automaticallyChecksForUpdates = newValue }
     }
 
-    var lastCheckDate: Date? { controller?.updater.lastUpdateCheckDate }
+    var lastCheckDate: Date? { updater?.lastUpdateCheckDate }
+}
+
+/// Only replace the ordinary update offer. Sparkle owns checking, special
+/// update policies, progress, signature validation, installation and relaunch.
+@MainActor
+final class UpdateDriver: SPUStandardUserDriver, NSWindowDelegate {
+    private(set) var panel: NSPanel?
+    private var pending: ((SPUUserUpdateChoice) -> Void)?
+
+    override func showUpdateFound(with item: SUAppcastItem, state: SPUUserUpdateState,
+                                  reply: @escaping (SPUUserUpdateChoice) -> Void) {
+        guard !item.isCriticalUpdate, !item.isInformationOnlyUpdate, !item.isMajorUpgrade,
+              state.stage != .installing, item.releaseNotesURL == nil,
+              item.itemDescription == nil || item.itemDescriptionFormat == "plain-text" else {
+            super.showUpdateFound(with: item, state: state, reply: reply)
+            return
+        }
+        // Close Sparkle's manual check progress window before showing our panel.
+        super.dismissUpdateInstallation()
+        present(installed: Bundle.main.shortVersion, available: item.displayVersionString,
+                notes: item.itemDescription ?? "", activate: state.userInitiated, reply: reply)
+    }
+
+    func present(installed: String, available: String, notes: String, activate: Bool,
+                 reply: @escaping (SPUUserUpdateChoice) -> Void) {
+        let content = NSHostingView(rootView: UpdateOffer(installed: installed, available: available,
+                                                          notes: notes) { [weak self] in self?.finish($0) })
+        content.safeAreaRegions = []
+        let window = NSPanel(contentRect: NSRect(origin: .zero, size: content.fittingSize),
+                             styleMask: [.titled, .closable, .fullSizeContentView],
+                             backing: .buffered, defer: false)
+        window.titleVisibility = .hidden
+        window.titlebarAppearsTransparent = true
+        window.isMovableByWindowBackground = true
+        window.hidesOnDeactivate = false
+        window.isReleasedWhenClosed = false
+        window.contentView = content
+        window.delegate = self
+        window.center()
+        pending = reply
+        panel = window
+        if activate { showUpdateInFocus() } else { window.orderFront(nil) }
+    }
+
+    private func finish(_ choice: SPUUserUpdateChoice) {
+        let reply = pending
+        clear()
+        reply?(choice)
+    }
+
+    private func clear() {
+        pending = nil
+        panel?.delegate = nil
+        panel?.orderOut(nil)
+        panel = nil
+    }
+
+    func windowWillClose(_ notification: Notification) { finish(.dismiss) }
+
+    override func showUpdateInFocus() {
+        guard let panel else { super.showUpdateInFocus(); return }
+        panel.makeKeyAndOrderFront(nil)
+        NSApp.activate(ignoringOtherApps: true)
+    }
+
+    override func dismissUpdateInstallation() {
+        clear()
+        super.dismissUpdateInstallation()
+    }
 }

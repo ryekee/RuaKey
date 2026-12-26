@@ -6,9 +6,9 @@
 #   版本号从 project.yml 的 MARKETING_VERSION 读；发布说明在创建 GitHub Release 时传入。
 #
 #   用法:  ./scripts/package.sh
-#   产物:  build/dist/RuaKey-<版本>.dmg
+#   产物:  build/dist/<版本>/RuaKey-<版本>.dmg
 #
-# 依赖:create-dmg(brew install create-dmg)、python3 + Pillow(画背景箭头)。
+# 依赖:create-dmg(brew install create-dmg)、python3 + Pillow(生成键盘背景)。
 # 注意:create-dmg 会用 Finder 摆图标位置,首次可能弹「控制 Finder」
 #       的自动化授权,同意即可;需在已登录的图形会话里跑。
 set -euo pipefail
@@ -39,22 +39,22 @@ if command -v xcodegen >/dev/null 2>&1; then
 fi
 
 # 3) Release 构建
-DD="build/release-dd"
+DD="${RUAKEY_DERIVED_DATA:-build/release-dd}"
 echo "▸ xcodebuild Release(Apple silicon)…"
 xcodebuild -project "$PROJECT" -scheme "$SCHEME" -configuration Release \
   ONLY_ACTIVE_ARCH=NO \
   CODE_SIGN_INJECT_BASE_ENTITLEMENTS=NO \
-  -derivedDataPath "$DD" build >/dev/null
+  -derivedDataPath "$DD" -skipPackageUpdates build
 APP="$DD/Build/Products/Release/$SCHEME.app"
 [ -d "$APP" ] || { echo "✗ 构建产物缺失:$APP"; exit 1; }
 [ "$(lipo -archs "$APP/Contents/MacOS/$SCHEME")" = arm64 ] \
   || { echo "✗ 发布包必须只包含 arm64 App 可执行文件"; exit 1; }
 
-# 4) 中间产物都放进 dist/.work(收尾删掉),dist/ 下只留最终 .dmg。
-#    DMG 源目录只放 App;Applications 链接由 create-dmg 的 --app-drop-link 生成。
-#    不放 README —— 拖到 Applications 直接覆盖即可,无须说明。
-DIST="build/dist"
-WORK="$DIST/.work"
+# 4) Prepare a signed copy in a separate directory for each release.
+DIST="build/dist/$VERSION"
+mkdir -p "$DIST"
+[ ! -e "$DIST/RuaKey-$VERSION.dmg" ] || { echo "Already packaged $VERSION in $DIST"; exit 1; }
+WORK="$(mktemp -d "$DIST/.work.XXXXXX")"
 SRC="$WORK/dmg-src"
 mkdir -p "$SRC"
 cp -R "$APP" "$SRC/$SCHEME.app"
@@ -71,43 +71,12 @@ codesign -dvvv "$SRC/$SCHEME.app" 2>&1 | grep -F "TeamIdentifier=$TEAM_ID" >/dev
   || { echo "✗ App Team ID 不是 $TEAM_ID"; exit 1; }
 echo "▸ Developer ID 签名校验通过"
 
-# 6) 生成「拖入 Applications」背景(640x400 + @2x)
-BG="$WORK/dmg-bg.png"
-python3 scripts/dmg-background.py "$BG" "$VERSION" >/dev/null
-
-# 7) 历史版本不保留:建新包前清掉旧 dmg/appcast + create-dmg 残留。
-#    appcast 必须等新 DMG staple 后重签,不能让 timeout 路径留下旧版文件供误发布。
-rm -f "$DIST"/RuaKey-*.dmg "$DIST"/rw.*.dmg
-rm -f "$DIST"/appcast.xml "$DIST"/notary-log-*.json
-rm -rf "$DIST"/.tmp_*
+# 6) Keep previous releases intact and give generate_appcast only this version.
 DMG="$DIST/RuaKey-$VERSION.dmg"
+bash scripts/installer/build-dmg.sh "$SRC/$SCHEME.app" "$DMG"
+rm -rf "$WORK"
 
-# create-dmg —— 图标摆位和背景箭头对齐(App 左、Applications 右)。
-# 偶尔会因无法给 dmg 签名而返回非零;靠产物是否存在判定成败。
-create-dmg \
-  --volname "RuaKey $VERSION" \
-  --background "$BG" \
-  --window-pos 200 120 \
-  --window-size 640 400 \
-  --icon-size 110 \
-  --text-size 13 \
-  --icon "$SCHEME.app" 150 215 \
-  --app-drop-link 490 215 \
-  --hide-extension "$SCHEME.app" \
-  --no-internet-enable \
-  "$DMG" "$SRC" || true
-
-# 8) 收尾:删中间产物 + create-dmg 临时残留,dist 下只剩最终 dmg。
-rm -rf "$WORK" "$DIST"/.tmp_* "$DIST"/rw.*.dmg
-
-[ -f "$DMG" ] || { echo "✗ DMG 未生成(create-dmg 失败,可能是 Finder 自动化未授权)"; exit 1; }
-
-# 9) 签名 DMG → Apple 公证 → 附加 ticket。appcast 必须在 staple 后生成,
-#    否则 DMG 内容变化会让 Sparkle 的 EdDSA 签名失效。
-echo "▸ 签名 DMG…"
-codesign --force --timestamp --sign "$SIGN_IDENTITY" "$DMG"
-codesign --verify --strict --verbose=2 "$DMG"
-
+# 7) Notarize the signed image and staple before generating the appcast.
 echo "▸ 提交 Apple 公证…"
 SUBMISSION_JSON=""
 UPLOAD_OK=0
@@ -153,7 +122,7 @@ spctl -a -vv -t open --context context:primary-signature "$DMG"
 echo "✓ 完成:$ROOT/$DMG"
 du -h "$DMG" | awk '{print "  大小:", $1}'
 
-# 10) Sparkle 自动更新:EdDSA 签名 DMG + 生成 appcast.xml(跟 DMG 一起上传到 release)。
+# 8) Sparkle 自动更新:EdDSA 签名 DMG + 生成 appcast.xml(跟 DMG 一起上传到 release)。
 #    私钥在登录钥匙串(generate_keys 已建),generate_appcast 会自动取用并签名。
 #    --download-url-prefix 指向「该 tag 的 release 资产」——enclosure 必须指向具体 tag,
 #    不能用 latest/download(新版发布后 latest 会换、老 DMG 链接失效)。SUFeedURL 那头用
@@ -162,6 +131,7 @@ echo "▸ 生成 appcast.xml(EdDSA 签名)…"
 "$SPARKLE_BIN/generate_appcast" \
   --download-url-prefix "https://github.com/ryekee/RuaKey/releases/download/v$VERSION/" \
   "$DIST" >/dev/null
+python3 scripts/appcast-notes.py "$DIST/appcast.xml" "$APP/Contents/Resources/WhatsNew.json"
 HARDWARE_REQUIREMENT="$(xmllint --xpath \
   'string(/rss/channel/item/*[local-name()="hardwareRequirements" and namespace-uri()="http://www.andymatuschak.org/xml-namespaces/sparkle"])' \
   "$DIST/appcast.xml")"
