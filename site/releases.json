@@ -1,5 +1,31 @@
 [
   {
+    "version": "1.7.0",
+    "build": 58,
+    "sections": [
+      {
+        "kind": "new",
+        "items": [
+          {
+            "en": "Next time RuaKey finds an update, you can read what’s new before downloading it. Update right away, decide later, or skip that version.",
+            "zh-Hans": "下次发现新版本时，你可以先看更新内容，再决定立即更新、稍后再说，或跳过这个版本。",
+            "zh-Hant": "下次有新版本時，你可以先看更新內容，再決定立即更新、稍後再說，或略過這個版本。",
+            "ja": "次回からは、ダウンロードする前に更新内容を確認できます。「更新」「あとで」「スキップ」から選べます。"
+          },
+          {
+            "en": "Installing from a DMG? Double-click the R key between E and T. The installer copies RuaKey to Applications and opens it for you.",
+            "zh-Hans": "用 DMG 安装时，双击 E 和 T 之间的 R 键。安装器会把 RuaKey 放进「应用程序」并自动打开。",
+            "zh-Hant": "用 DMG 安裝時，按兩下 E 和 T 之間的 R 鍵。安裝程式會將 RuaKey 複製到「應用程式」並自動開啟。",
+            "ja": "DMG からインストールするには、E と T の間にある R キーをダブルクリックしてください。RuaKey が「アプリケーション」フォルダにコピーされ、自動的に起動します。"
+          }
+        ]
+      }
+    ],
+    "published_at": "2026-12-26T05:01:23Z",
+    "url": "https://github.com/ryekee/RuaKey/releases/tag/v1.7.0",
+    "download": "https://github.com/ryekee/RuaKey/releases/download/v1.7.0/RuaKey-1.7.0.dmg"
+  },
+  {
     "version": "1.6.3",
     "build": 57,
     "sections": [
