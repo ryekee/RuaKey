@@ -69,8 +69,8 @@ A tiny strip that floats over whatever you're working on — your **live KPM**, 
 
 ## 📥 Install
 
-1. **[Download the latest `.dmg`](https://github.com/ryekee/RuaKey/releases/latest)** and drag **RuaKey** into Applications.
-2. Open RuaKey normally. **Developer ID signed and Apple notarized** releases pass Gatekeeper; only a legacy ad-hoc build may still need **right-click → Open** once.
+1. Download and open the [latest DMG](https://github.com/ryekee/RuaKey/releases/latest).
+2. Double-click **Install RuaKey** on the R key. The installer copies RuaKey to Applications and opens it.
 3. Grant **Input Monitoring** when asked, then **quit and relaunch once** — macOS requires a restart to enable it.
 
 Signed releases update through RuaKey's built-in updater and keep the same app identity, so you shouldn't need to grant Input Monitoring again. If you're moving from a legacy ad-hoc build and permission stays denied, remove the old RuaKey entry once and add the current app in **System Settings ▸ Privacy & Security ▸ Input Monitoring**.
